@@ -3,53 +3,36 @@
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
  */
 
-import '@/global.css';
-
 import { Platform } from 'react-native';
 
+import { colorTokens } from '@/design-system/tokens/colors';
+import { fontFamilies } from '@/design-system/tokens/typography';
+
 export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    ...colorTokens.dark,
+    backgroundElement: colorTokens.dark.surfaceSubtle,
+    backgroundSelected: colorTokens.dark.surfaceElevated,
+  },
+  light: {
+    ...colorTokens.light,
+    backgroundElement: colorTokens.light.surfaceSubtle,
+    backgroundSelected: colorTokens.light.surfaceElevated,
   },
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
+export const Fonts = {
+  bold: fontFamilies.bold,
+  medium: fontFamilies.medium,
+  mono: fontFamilies.regular,
+  regular: fontFamilies.regular,
+  rounded: fontFamilies.regular,
+  sans: fontFamilies.regular,
+  semibold: fontFamilies.semibold,
+  serif: fontFamilies.regular,
+} as const;
 
 export const Spacing = {
   half: 2,

@@ -33,6 +33,10 @@ yarn-error.*
 # local env files
 .env*.local
 
+# Impeccable local review state
+.impeccable/
+*.apk
+
 # typescript
 *.tsbuildinfo
 
