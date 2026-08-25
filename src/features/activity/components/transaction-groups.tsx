@@ -7,8 +7,7 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
-import { activityTransactionGroups } from '../data/activity.mock';
-import type { ActivityTransaction } from '../model/activity.types';
+import type { ActivityTransaction, ActivityTransactionGroup } from '../model/activity.types';
 
 const lightTone = { blue: '#D6EBFF', green: '#E2F3E7', red: '#FBDDDD', slate: '#E1E3E4' };
 const darkTone = { blue: '#D6EBFF', green: '#001F0C', red: '#B90018', slate: '#3D444D' };
@@ -45,12 +44,26 @@ function TransactionRow({ transaction }: { transaction: ActivityTransaction }) {
   );
 }
 
-export function TransactionGroups() {
+type TransactionGroupsProps = {
+  emptyMessage?: string;
+  groups: ActivityTransactionGroup[];
+};
+
+export function TransactionGroups({ emptyMessage = 'Nenhuma transação encontrada.', groups }: TransactionGroupsProps) {
   const { colors, isDark } = useAppTheme();
+
+  if (groups.length === 0) {
+    return (
+      <View accessibilityLiveRegion="polite" style={[styles.emptyState, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Text style={[styles.emptyTitle, { color: colors.text }]}>Sem resultados</Text>
+        <Text style={[styles.emptyMessage, { color: colors.textSecondary }]}>{emptyMessage}</Text>
+      </View>
+    );
+  }
 
   return (
     <VStack style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }, !isDark && styles.lightCard]}>
-      {activityTransactionGroups.map((group, groupIndex) => (
+      {groups.map((group, groupIndex) => (
         <VStack key={group.id} style={groupIndex > 0 ? styles.groupSpacing : undefined}>
           <Text style={[styles.groupLabel, { color: colors.textSecondary }]}>{group.label}</Text>
           {group.transactions.map((transaction, index) => (
@@ -71,6 +84,9 @@ const styles = StyleSheet.create({
   category: { flexShrink: 1, fontFamily: fontFamilies.regular, fontSize: 14 },
   divider: { height: 1, marginLeft: 64 },
   dot: { fontFamily: fontFamilies.regular, fontSize: 12 },
+  emptyMessage: { fontFamily: fontFamilies.regular, fontSize: 15, lineHeight: 21, textAlign: 'center' },
+  emptyState: { alignItems: 'center', borderRadius: 16, borderWidth: 1, gap: 6, paddingHorizontal: 24, paddingVertical: 32 },
+  emptyTitle: { fontFamily: fontFamilies.semibold, fontSize: 18, lineHeight: 24 },
   groupLabel: { fontFamily: fontFamilies.bold, fontSize: 12, letterSpacing: 0.8, marginBottom: 12 },
   groupSpacing: { marginTop: 40 },
   lightCard: { elevation: 2, shadowColor: '#1A2B3C', shadowOffset: { height: 3, width: 0 }, shadowOpacity: 0.06, shadowRadius: 8 },

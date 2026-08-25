@@ -9,7 +9,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 import { StatusBar } from 'expo-status-bar';
 import { FunnelSimpleIcon } from 'phosphor-react-native/src/icons/FunnelSimple';
 import { MagnifyingGlassIcon } from 'phosphor-react-native/src/icons/MagnifyingGlass';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -21,12 +21,35 @@ import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { AccountFilterStrip } from './components/account-filter-strip';
 import { TransactionGroups } from './components/transaction-groups';
+import { activityTransactionGroups } from './data/activity.mock';
+
+function normalizeSearchValue(value: string) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+}
 
 export function ActivityScreen() {
   const { colors, isDark } = useAppTheme();
   const [filtersVisible, setFiltersVisible] = useState(true);
   const [searchVisible, setSearchVisible] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const filteredGroups = useMemo(() => {
+    const query = normalizeSearchValue(searchQuery.trim());
+    if (!query) return activityTransactionGroups;
+
+    return activityTransactionGroups
+      .map((group) => ({
+        ...group,
+        transactions: group.transactions.filter((transaction) =>
+          [transaction.title, transaction.category, transaction.amount]
+            .some((value) => normalizeSearchValue(value).includes(query))),
+      }))
+      .filter((group) => group.transactions.length > 0);
+  }, [searchQuery]);
+
+  const handleSearchPress = () => {
+    if (searchVisible) setSearchQuery('');
+    setSearchVisible((visible) => !visible);
+  };
 
   return (
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -36,7 +59,7 @@ export function ActivityScreen() {
           <VStack style={styles.content}>
             <AppHeader actions={(
               <>
-                <AppHeaderAction accessibilityLabel={searchVisible ? 'Fechar busca' : 'Buscar transações'} icon={MagnifyingGlassIcon} onPress={() => setSearchVisible((visible) => !visible)} />
+                <AppHeaderAction accessibilityLabel={searchVisible ? 'Fechar busca' : 'Buscar transações'} icon={MagnifyingGlassIcon} onPress={handleSearchPress} />
                 <AppHeaderAction accessibilityLabel={filtersVisible ? 'Ocultar filtros' : 'Mostrar filtros'} icon={FunnelSimpleIcon} onPress={() => setFiltersVisible((visible) => !visible)} />
               </>
             )} />
@@ -53,7 +76,7 @@ export function ActivityScreen() {
             ) : null}
             <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Transactions</Text>
             {filtersVisible ? <AccountFilterStrip /> : null}
-            <TransactionGroups />
+            <TransactionGroups emptyMessage={`Nenhum resultado para “${searchQuery.trim()}”.`} groups={filteredGroups} />
           </VStack>
         </ScrollView>
       </SafeAreaView>

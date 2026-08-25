@@ -22,7 +22,7 @@ import { PaymentCardPanel } from './components/payment-card-panel';
 import { RecentPurchasesCard } from './components/recent-purchases-card';
 import { creditLimit, paymentCard, recentPurchases } from './data/cards.demo';
 
-export type CardsScreenProps = { onBack?: () => void };
+export type CardsScreenProps = { onBack: () => void };
 
 export function CardsScreen({ onBack }: CardsScreenProps) {
   const { colors } = useAppTheme();

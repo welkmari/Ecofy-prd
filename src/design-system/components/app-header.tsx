@@ -1,6 +1,5 @@
 import type { ComponentProps, ComponentType, ReactNode } from 'react';
 import { ArrowLeftIcon } from 'phosphor-react-native/src/icons/ArrowLeft';
-import { ListIcon } from 'phosphor-react-native/src/icons/List';
 import { StyleSheet, View } from 'react-native';
 
 import { HStack } from '@ui/hstack';
@@ -12,12 +11,10 @@ import { fontFamilies } from '@/design-system/tokens/typography';
 
 type AppHeaderProps = {
   actions?: ReactNode;
-  leading?: 'back' | 'menu' | 'none';
   onAvatarPress?: () => void;
-  onLeadingPress?: () => void;
-};
+} & ({ leading: 'back'; onLeadingPress: () => void } | { leading?: 'none'; onLeadingPress?: never });
 
-type HeaderIcon = ComponentType<ComponentProps<typeof ListIcon>>;
+type HeaderIcon = ComponentType<ComponentProps<typeof ArrowLeftIcon>>;
 
 type AppHeaderActionProps = {
   accessibilityLabel: string;
@@ -25,16 +22,16 @@ type AppHeaderActionProps = {
   onPress: () => void;
 };
 
-export function AppHeader({ actions, leading = 'none', onAvatarPress, onLeadingPress }: AppHeaderProps) {
+export function AppHeader(props: AppHeaderProps) {
   const { colors } = useAppTheme();
-  const LeadingIcon = leading === 'back' ? ArrowLeftIcon : ListIcon;
-  const leadingLabel = leading === 'back' ? 'Voltar' : 'Abrir menu';
+  const { actions, onAvatarPress } = props;
+  const leading = props.leading ?? 'none';
 
   return (
     <HStack style={[styles.header, { borderBottomColor: colors.border }]}>
       {leading === 'none' ? <View style={styles.iconButton} /> : (
-        <Pressable accessibilityLabel={leadingLabel} accessibilityRole="button" onPress={onLeadingPress} style={styles.iconButton}>
-          <LeadingIcon color={colors.text} size={24} weight="bold" />
+        <Pressable accessibilityLabel="Voltar" accessibilityRole="button" onPress={props.onLeadingPress} style={styles.iconButton}>
+          <ArrowLeftIcon color={colors.text} size={24} weight="bold" />
         </Pressable>
       )}
       <Text accessibilityRole="header" pointerEvents="none" style={[styles.brand, { color: colors.text }]}>Ecofy</Text>

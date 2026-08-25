@@ -20,7 +20,7 @@ import { ProfileIdentityCard } from './components/profile-identity-card';
 import { ProfileSettingsList } from './components/profile-settings-list';
 import { profileSnapshot } from './data/profile.mock';
 
-export type ProfileScreenProps = { onLogout?: () => void; onOpenCards?: () => void };
+export type ProfileScreenProps = { onLogout?: () => void; onOpenCards: () => void };
 
 export function ProfileScreen({ onLogout, onOpenCards }: ProfileScreenProps) {
   const { colors, isDark } = useAppTheme();

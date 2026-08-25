@@ -17,7 +17,7 @@ import type { ProfileSetting, ProfileSettingKind } from '../model/profile.types'
 
 const icons = { security: ShieldIcon, notifications: BellIcon, support: QuestionIcon, privacy: FingerprintIcon } as const;
 
-type ProfileSettingsListProps = { onOpenCards?: () => void; settings: ProfileSetting[] };
+type ProfileSettingsListProps = { onOpenCards: () => void; settings: ProfileSetting[] };
 
 export function ProfileSettingsList({ onOpenCards, settings }: ProfileSettingsListProps) {
   const { colors, isDark } = useAppTheme();
