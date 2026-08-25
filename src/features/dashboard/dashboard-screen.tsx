@@ -16,7 +16,6 @@ import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { BalanceCard } from './components/balance-card';
 import { DashboardHeader } from './components/dashboard-header';
-import { DashboardTabBar } from './components/dashboard-tab-bar';
 import { RecentTransactions } from './components/recent-transactions';
 import { WeeklySpendingCard } from './components/weekly-spending-card';
 
@@ -25,7 +24,7 @@ export function DashboardScreen() {
   return (
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-      <SafeAreaView edges={['top', 'bottom']} style={styles.safeArea}>
+      <SafeAreaView edges={['top']} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <View style={[styles.content, { backgroundColor: colors.background }]}>
             <DashboardHeader />
@@ -36,7 +35,6 @@ export function DashboardScreen() {
             </VStack>
           </View>
         </ScrollView>
-        <DashboardTabBar />
       </SafeAreaView>
     </Box>
   );
