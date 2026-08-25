@@ -13,9 +13,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Box } from '@ui/box';
 import { ScrollView } from '@ui/scroll-view';
 import { VStack } from '@ui/vstack';
+import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { AssetAllocationCard } from './components/asset-allocation-card';
-import { InvestmentsHeader } from './components/investments-header';
 import { MarketTrendsCard } from './components/market-trends-card';
 import { NewInvestmentCard } from './components/new-investment-card';
 import { PortfolioSummary } from './components/portfolio-summary';
@@ -29,7 +29,7 @@ export function InvestmentsScreen() {
       <SafeAreaView edges={['top']} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Box style={styles.content}>
-            <InvestmentsHeader />
+            <AppHeader />
             <VStack style={styles.flow}>
               <PortfolioSummary changeLabel={investmentsSnapshot.periodChangeLabel} valueLabel={investmentsSnapshot.portfolioValueLabel} />
               <NewInvestmentCard />

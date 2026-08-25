@@ -1,6 +1,7 @@
 import { BellIcon } from 'phosphor-react-native/src/icons/Bell';
 import { CaretRightIcon } from 'phosphor-react-native/src/icons/CaretRight';
 import { FingerprintIcon } from 'phosphor-react-native/src/icons/Fingerprint';
+import { CreditCardIcon } from 'phosphor-react-native/src/icons/CreditCard';
 import { QuestionIcon } from 'phosphor-react-native/src/icons/Question';
 import { ShieldIcon } from 'phosphor-react-native/src/icons/Shield';
 import { StyleSheet } from 'react-native';
@@ -16,11 +17,23 @@ import type { ProfileSetting, ProfileSettingKind } from '../model/profile.types'
 
 const icons = { security: ShieldIcon, notifications: BellIcon, support: QuestionIcon, privacy: FingerprintIcon } as const;
 
-export function ProfileSettingsList({ settings }: { settings: ProfileSetting[] }) {
+type ProfileSettingsListProps = { onOpenCards: () => void; settings: ProfileSetting[] };
+
+export function ProfileSettingsList({ onOpenCards, settings }: ProfileSettingsListProps) {
   const { colors, isDark } = useAppTheme();
   return (
     <Box style={[styles.card, { backgroundColor: isDark ? colors.background : colors.surface }]}>
-      {settings.map((setting, index) => {
+      <Pressable accessibilityHint="Gerencie cartões físicos e virtuais" accessibilityLabel="Meus cartões" accessibilityRole="button" onPress={onOpenCards} style={styles.row}>
+        <HStack style={styles.rowContent}>
+          <Box style={[styles.iconCircle, { backgroundColor: colors.surfaceSubtle }]}><CreditCardIcon color={colors.text} size={27} weight="regular" /></Box>
+          <VStack style={styles.copy}>
+            <Text style={[styles.title, { color: colors.text }]}>Meus cartões</Text>
+            <Text style={[styles.description, { color: colors.textSecondary }]}>Cartões físicos, virtuais e limites</Text>
+          </VStack>
+          <CaretRightIcon color={colors.textSecondary} size={24} weight="bold" />
+        </HStack>
+      </Pressable>
+      {settings.map((setting) => {
         const Icon = icons[setting.kind as ProfileSettingKind];
         return (
           <Pressable
@@ -28,7 +41,7 @@ export function ProfileSettingsList({ settings }: { settings: ProfileSetting[] }
             accessibilityLabel={setting.title}
             accessibilityRole="button"
             key={setting.id}
-            style={[styles.row, index > 0 && { borderTopColor: colors.border, borderTopWidth: StyleSheet.hairlineWidth }]}
+            style={[styles.row, { borderTopColor: colors.border, borderTopWidth: StyleSheet.hairlineWidth }]}
           >
             <HStack style={styles.rowContent}>
               <Box style={[styles.iconCircle, { backgroundColor: colors.surfaceSubtle }]}><Icon color={colors.text} size={27} weight="regular" /></Box>

@@ -13,9 +13,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Box } from '@ui/box';
 import { ScrollView } from '@ui/scroll-view';
 import { VStack } from '@ui/vstack';
+import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { BalanceCard } from './components/balance-card';
-import { DashboardHeader } from './components/dashboard-header';
 import { RecentTransactions } from './components/recent-transactions';
 import { WeeklySpendingCard } from './components/weekly-spending-card';
 
@@ -27,7 +27,7 @@ export function DashboardScreen() {
       <SafeAreaView edges={['top']} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <View style={[styles.content, { backgroundColor: colors.background }]}>
-            <DashboardHeader />
+            <AppHeader />
             <VStack style={styles.flow}>
               <BalanceCard />
               <WeeklySpendingCard />

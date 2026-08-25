@@ -4,8 +4,10 @@ import { DotsThreeIcon } from 'phosphor-react-native/src/icons/DotsThree';
 import { ReceiptIcon } from 'phosphor-react-native/src/icons/Receipt';
 import { SquaresFourIcon } from 'phosphor-react-native/src/icons/SquaresFour';
 import { WalletIcon } from 'phosphor-react-native/src/icons/Wallet';
+import { StyleSheet, View } from 'react-native';
 
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
+import { radii, sizes, spacing } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
 
 const tabIcons = {
@@ -25,16 +27,16 @@ export default function AppTabsLayout() {
         const Icon = tabIcons[route.name as keyof typeof tabIcons];
         return {
           headerShown: false,
-          tabBarActiveBackgroundColor: '#69BDF4',
-          tabBarActiveTintColor: '#00476E',
+          tabBarActiveTintColor: colors.action,
           tabBarInactiveTintColor: colors.textSecondary,
           tabBarIcon: ({ color, focused }) => (
-            <Icon color={String(color)} size={22} weight={focused ? 'fill' : 'regular'} />
+            <View style={[styles.iconContainer, focused && { backgroundColor: colors.action }]}>
+              <Icon color={focused ? colors.onPrimary : String(color)} size={22} weight={focused ? 'fill' : 'regular'} />
+            </View>
           ),
           tabBarItemStyle: {
-            borderRadius: 12,
-            marginHorizontal: 3,
-            marginVertical: 8,
+            minHeight: sizes.minimumTouchTarget,
+            paddingVertical: spacing.xs,
           },
           tabBarLabelStyle: {
             fontFamily: fontFamilies.medium,
@@ -42,17 +44,22 @@ export default function AppTabsLayout() {
           },
           tabBarStyle: {
             backgroundColor: colors.surface,
-            borderTopColor: colors.surfaceElevated,
-            height: 72,
-            paddingHorizontal: 10,
+            borderTopColor: colors.border,
+            paddingHorizontal: spacing.sm,
+            paddingTop: spacing.xs,
           },
+          tabBarHideOnKeyboard: true,
         };
       }}>
-      <Tabs.Screen name="index" options={{ title: 'Home' }} />
-      <Tabs.Screen name="activity" options={{ title: 'Activity' }} />
-      <Tabs.Screen name="budgets" options={{ title: 'Budgets' }} />
-      <Tabs.Screen name="invest" options={{ title: 'Invest' }} />
-      <Tabs.Screen name="more" options={{ title: 'More' }} />
+      <Tabs.Screen name="index" options={{ title: 'Início' }} />
+      <Tabs.Screen name="activity" options={{ title: 'Atividade' }} />
+      <Tabs.Screen name="budgets" options={{ title: 'Orçamentos' }} />
+      <Tabs.Screen name="invest" options={{ title: 'Investir' }} />
+      <Tabs.Screen name="more" options={{ title: 'Perfil' }} />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  iconContainer: { alignItems: 'center', borderRadius: radii.md, height: 32, justifyContent: 'center', width: 40 },
+});
