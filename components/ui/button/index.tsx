@@ -21,7 +21,7 @@ const UIButton = createButton({
   Icon: StyledUIIcon,
 });
 const buttonStyle = tva({
-  base: 'rounded-md flex-row items-center justify-center data-[focus-visible=true]:web:outline-none data-[focus-visible=true]:web:ring-2 data-[disabled=true]:opacity-40 gap-2 h-fit',
+  base: 'min-h-12 rounded-md flex-row items-center justify-center data-[focus-visible=true]:web:outline-none data-[focus-visible=true]:web:ring-2 data-[disabled=true]:opacity-50 gap-2 h-fit',
   variants: {
     variant: {
       default:
@@ -33,13 +33,13 @@ const buttonStyle = tva({
       secondary:
         'bg-secondary text-secondary-foreground data-[hover=true]:bg-secondary/80 data-[active=true]:bg-secondary/80',
       ghost: 'data-[hover=true]:bg-accent data-[active=true]:bg-accent dark:data-[hover=true]:bg-accent/50 dark:data-[active=true]:bg-accent/50',
-      link: 'text-primary underline-offset-4 data-[hover=true]:underline data-[active=true]:underline',
+      link: 'text-link underline-offset-4 data-[hover=true]:underline data-[active=true]:underline',
     },
     size: {
       default: 'px-4 py-2',
-      sm: 'min-h-8 rounded-md px-3 text-xs',
-      lg: 'min-h-10 rounded-md px-8',
-      icon: 'min-h-9 min-w-9',
+      sm: 'min-h-12 rounded-md px-3 text-xs',
+      lg: 'min-h-12 rounded-md px-8',
+      icon: 'min-h-12 min-w-12',
     },
   },
 });
@@ -49,10 +49,10 @@ const buttonTextStyle = tva({
     variant: {
       default: 'text-primary-foreground',
       destructive: 'text-white',
-      outline: 'text-foreground data-[hover=true]:text-accent-foreground data-[active=true]:text-accent-foreground',
+      outline: 'text-foreground data-[hover=true]:text-action-text data-[active=true]:text-action-text',
       secondary: 'text-secondary-foreground',
       ghost: 'text-foreground ',
-      link: 'text-primary data-[hover=true]:underline data-[active=true]:underline',
+      link: 'text-link data-[hover=true]:underline data-[active=true]:underline',
     },
     size: {
       default: 'text-sm',
@@ -82,11 +82,11 @@ const buttonIconStyle = tva({
       default: 'text-primary-foreground',
       destructive: 'text-white',
       outline:
-        'text-foreground data-[hover=true]:text-accent-foreground data-[active=true]:text-accent-foreground',
+        'text-foreground data-[hover=true]:text-action-text data-[active=true]:text-action-text',
       secondary: 'text-secondary-foreground',
       ghost:
         'text-foreground data-[hover=true]:text-accent-foreground data-[active=true]:text-accent-foreground',
-      link: 'text-primary',
+      link: 'text-link',
     },
     size: {
       default: 'h-4 w-4',

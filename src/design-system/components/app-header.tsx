@@ -11,20 +11,26 @@ import { fontFamilies } from '@/design-system/tokens/typography';
 
 type AppHeaderProps = {
   actions?: ReactNode;
-  onAvatarPress?: () => void;
+  identity?: {
+    accessibilityLabel: string;
+    initials: string;
+    onPress?: () => void;
+  };
+  title?: string;
 } & ({ leading: 'back'; onLeadingPress: () => void } | { leading?: 'none'; onLeadingPress?: never });
 
 type HeaderIcon = ComponentType<ComponentProps<typeof ArrowLeftIcon>>;
 
 type AppHeaderActionProps = {
   accessibilityLabel: string;
+  disabled?: boolean;
   icon: HeaderIcon;
   onPress: () => void;
 };
 
 export function AppHeader(props: AppHeaderProps) {
   const { colors } = useAppTheme();
-  const { actions, onAvatarPress } = props;
+  const { actions, identity, title = 'Ecofy' } = props;
   const leading = props.leading ?? 'none';
 
   return (
@@ -34,28 +40,34 @@ export function AppHeader(props: AppHeaderProps) {
           <ArrowLeftIcon color={colors.text} size={24} weight="bold" />
         </Pressable>
       )}
-      <Text accessibilityRole="header" pointerEvents="none" style={[styles.brand, { color: colors.text }]}>Ecofy</Text>
+      <Text accessibilityRole="header" numberOfLines={1} pointerEvents="none" style={[styles.title, { color: colors.text }]}>{title}</Text>
       <HStack style={styles.trailing}>
         {actions}
-        {onAvatarPress ? (
-          <Pressable accessibilityLabel="Abrir perfil" accessibilityRole="button" onPress={onAvatarPress} style={styles.avatarTarget}>
-            <View style={[styles.avatar, { backgroundColor: colors.primary }]}><Text style={[styles.avatarLabel, { color: colors.onPrimary }]}>E</Text></View>
+        {identity?.onPress ? (
+          <Pressable accessibilityLabel={identity.accessibilityLabel} accessibilityRole="button" onPress={identity.onPress} style={styles.avatarTarget}>
+            <View style={[styles.avatar, { backgroundColor: colors.primary }]}><Text style={[styles.avatarLabel, { color: colors.onPrimary }]}>{identity.initials}</Text></View>
           </Pressable>
-        ) : (
-          <View accessibilityLabel="Perfil Ecofy" accessibilityRole="image" style={styles.avatarTarget}>
-            <View style={[styles.avatar, { backgroundColor: colors.primary }]}><Text style={[styles.avatarLabel, { color: colors.onPrimary }]}>E</Text></View>
+        ) : identity ? (
+          <View accessibilityLabel={identity.accessibilityLabel} accessibilityRole="image" style={styles.avatarTarget}>
+            <View style={[styles.avatar, { backgroundColor: colors.primary }]}><Text style={[styles.avatarLabel, { color: colors.onPrimary }]}>{identity.initials}</Text></View>
           </View>
-        )}
+        ) : null}
       </HStack>
     </HStack>
   );
 }
 
-export function AppHeaderAction({ accessibilityLabel, icon: Icon, onPress }: AppHeaderActionProps) {
+export function AppHeaderAction({ accessibilityLabel, disabled = false, icon: Icon, onPress }: AppHeaderActionProps) {
   const { colors } = useAppTheme();
   return (
-    <Pressable accessibilityLabel={accessibilityLabel} accessibilityRole="button" onPress={onPress} style={styles.iconButton}>
-      <Icon color={colors.text} size={22} weight="bold" />
+    <Pressable
+      accessibilityLabel={accessibilityLabel}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[styles.iconButton, disabled && styles.disabled]}>
+      <Icon color={disabled ? colors.disabled : colors.text} size={22} weight="bold" />
     </Pressable>
   );
 }
@@ -64,8 +76,9 @@ const styles = StyleSheet.create({
   avatar: { alignItems: 'center', borderRadius: radii.full, height: 36, justifyContent: 'center', width: 36 },
   avatarLabel: { fontFamily: fontFamilies.bold, fontSize: 13 },
   avatarTarget: { alignItems: 'center', height: sizes.minimumTouchTarget, justifyContent: 'center', width: sizes.minimumTouchTarget },
-  brand: { fontFamily: fontFamilies.bold, fontSize: 20, left: 0, letterSpacing: -0.3, position: 'absolute', right: 0, textAlign: 'center' },
+  disabled: { opacity: 0.72 },
   header: { alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth, minHeight: 64, position: 'relative', width: '100%' },
   iconButton: { alignItems: 'center', height: sizes.minimumTouchTarget, justifyContent: 'center', width: sizes.minimumTouchTarget },
   trailing: { alignItems: 'center', marginLeft: 'auto', marginRight: -spacing.sm },
+  title: { fontFamily: fontFamilies.bold, fontSize: 20, left: sizes.minimumTouchTarget, letterSpacing: -0.3, position: 'absolute', right: sizes.minimumTouchTarget, textAlign: 'center' },
 });
