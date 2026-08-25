@@ -19,6 +19,7 @@ export const sizes = {
   minimumTouchTarget: 48,
   listItemMinimumHeight: 56,
   contentMaxWidth: 1200,
+  screenMaxWidth: 430,
   mobileGutter: 16,
 } as const;
 

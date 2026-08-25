@@ -23,7 +23,7 @@ export function MarketTrendsCard({ onViewAll, quotes }: { onViewAll?: () => void
     <Box style={[styles.card, { backgroundColor: isDark ? colors.background : colors.surface, borderColor: colors.border }]}>
       <HStack style={styles.header}>
         <Text style={[styles.heading, { color: colors.text }]}>Market Trends</Text>
-        {onViewAll ? <Pressable accessibilityLabel="View all market quotes" accessibilityRole="button" onPress={onViewAll} style={styles.linkTarget}><Text style={[styles.link, { color: colors.action }]}>View All</Text></Pressable> : null}
+        {onViewAll ? <Pressable accessibilityLabel="View all market quotes" accessibilityRole="button" onPress={onViewAll} style={styles.linkTarget}><Text style={[styles.link, { color: colors.linkText }]}>View All</Text></Pressable> : null}
       </HStack>
       <VStack style={styles.list}>
         {quotes.map((quote) => (

@@ -9,6 +9,7 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
+import { elevation, sizes } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { formatDate } from '@/shared/date';
 import { BudgetCategoryCard } from './components/budget-category-card';
@@ -40,7 +41,7 @@ export function BudgetsScreen({ onAddBudget, onRetry, state = defaultState }: Bu
   return (
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
       <SafeAreaView edges={['top']} style={styles.safeArea}>
-        <AppHeader />
+        <View style={styles.headerContainer}><AppHeader /></View>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <VStack style={styles.content}>
             <VStack style={styles.heading}>
@@ -76,7 +77,7 @@ export function BudgetsScreen({ onAddBudget, onRetry, state = defaultState }: Bu
             accessibilityState={{ disabled: !onAddBudget }}
             disabled={!onAddBudget}
             onPress={onAddBudget}
-            style={[styles.fab, { backgroundColor: colors.primary }, !onAddBudget && styles.disabled]}
+            style={[styles.fab, { backgroundColor: colors.primary, shadowColor: colors.shadow }, !onAddBudget && styles.disabled]}
           >
             <PlusIcon color={colors.onPrimary} size={26} weight="bold" />
           </Pressable>
@@ -90,10 +91,11 @@ const styles = StyleSheet.create({
   banner: { borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12 },
   bannerText: { fontFamily: fontFamilies.regular, fontSize: 14, lineHeight: 20 },
   categories: { gap: 16 },
-  content: { gap: 24, maxWidth: 430, paddingHorizontal: 16, paddingTop: 8, width: '100%' },
+  content: { gap: 24, maxWidth: sizes.screenMaxWidth, paddingHorizontal: sizes.mobileGutter, paddingTop: 8, width: '100%' },
   demoCopy: { fontFamily: fontFamilies.regular, fontSize: 14, lineHeight: 20, paddingRight: 72 },
   disabled: { opacity: 0.45 },
-  fab: { alignItems: 'center', borderRadius: 16, bottom: 20, elevation: 4, height: 56, justifyContent: 'center', position: 'absolute', right: 20, shadowColor: '#000000', shadowOffset: { height: 4, width: 0 }, shadowOpacity: 0.18, shadowRadius: 8, width: 56 },
+  fab: { ...elevation.hero, alignItems: 'center', borderRadius: 16, bottom: 20, height: 56, justifyContent: 'center', position: 'absolute', right: 20, width: 56 },
+  headerContainer: { alignSelf: 'center', maxWidth: sizes.screenMaxWidth, paddingHorizontal: sizes.mobileGutter, width: '100%' },
   heading: { gap: 4 },
   month: { fontFamily: fontFamilies.regular, fontSize: 16 },
   retry: { alignItems: 'center', borderRadius: 12, borderWidth: 1, justifyContent: 'center', marginTop: 16, minHeight: 48, paddingHorizontal: 20 },

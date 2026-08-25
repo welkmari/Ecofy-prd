@@ -12,10 +12,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Box } from '@ui/box';
 import { ScrollView } from '@ui/scroll-view';
+import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { sizes, spacing } from '@/design-system/tokens/layout';
+import { fontFamilies } from '@/design-system/tokens/typography';
 import { BalanceCard } from './components/balance-card';
 import { DashboardNotice, DashboardStateFeedback } from './components/dashboard-state-feedback';
 import { RecentTransactions } from './components/recent-transactions';
@@ -34,9 +36,10 @@ export function DashboardScreen({ onRetry, state = dashboardPreviewState }: Dash
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <SafeAreaView edges={['top']} style={styles.safeArea}>
+        <View style={styles.headerContainer}><AppHeader /></View>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <View style={[styles.content, { backgroundColor: colors.background }]}>
-            <AppHeader title="Overview" />
+            <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Overview</Text>
             <VStack style={styles.flow}>
               {state.status !== 'ready' ? <DashboardStateFeedback onRetry={onRetry} state={state} /> : (
                 <>
@@ -60,6 +63,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   safeArea: { flex: 1 },
   scrollContent: { alignItems: 'center', paddingBottom: spacing.lg },
-  content: { maxWidth: 430, paddingHorizontal: sizes.mobileGutter, width: '100%' },
+  content: { maxWidth: sizes.screenMaxWidth, paddingHorizontal: sizes.mobileGutter, width: '100%' },
   flow: { gap: spacing.lg, marginTop: spacing.lg },
+  headerContainer: { alignSelf: 'center', maxWidth: sizes.screenMaxWidth, paddingHorizontal: sizes.mobileGutter, width: '100%' },
+  title: { fontFamily: fontFamilies.bold, fontSize: 26, lineHeight: 34, marginTop: spacing.sm },
 });

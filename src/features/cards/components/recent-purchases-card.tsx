@@ -47,7 +47,7 @@ export function RecentPurchasesCard({ onViewAll, purchases, referenceTimestamp }
     <VStack style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <HStack style={styles.headingRow}>
         <Text style={[styles.title, { color: colors.text }]}>Recent Purchases</Text>
-        {onViewAll ? <Pressable accessibilityLabel="View all purchases" accessibilityRole="button" onPress={onViewAll} style={styles.viewAllTouch}><Text style={[styles.viewAll, { color: colors.action }]}>View All</Text></Pressable> : null}
+        {onViewAll ? <Pressable accessibilityLabel="View all purchases" accessibilityRole="button" onPress={onViewAll} style={styles.viewAllTouch}><Text style={[styles.viewAll, { color: colors.linkText }]}>View All</Text></Pressable> : null}
       </HStack>
       <VStack>
         {purchases.map((purchase, index) => <PurchaseRow key={purchase.id} purchase={purchase} referenceTimestamp={referenceTimestamp} showDivider={index < purchases.length - 1} />)}

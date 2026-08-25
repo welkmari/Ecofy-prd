@@ -16,7 +16,6 @@ type AppHeaderProps = {
     initials: string;
     onPress?: () => void;
   };
-  title?: string;
 } & ({ leading: 'back'; onLeadingPress: () => void } | { leading?: 'none'; onLeadingPress?: never });
 
 type HeaderIcon = ComponentType<ComponentProps<typeof ArrowLeftIcon>>;
@@ -30,7 +29,7 @@ type AppHeaderActionProps = {
 
 export function AppHeader(props: AppHeaderProps) {
   const { colors } = useAppTheme();
-  const { actions, identity, title = 'Ecofy' } = props;
+  const { actions, identity } = props;
   const leading = props.leading ?? 'none';
 
   return (
@@ -40,7 +39,7 @@ export function AppHeader(props: AppHeaderProps) {
           <ArrowLeftIcon color={colors.text} size={24} weight="bold" />
         </Pressable>
       )}
-      <Text accessibilityRole="header" numberOfLines={1} pointerEvents="none" style={[styles.title, { color: colors.text }]}>{title}</Text>
+      <Text numberOfLines={1} pointerEvents="none" style={[styles.title, { color: colors.text }]}>Ecofy</Text>
       <HStack style={styles.trailing}>
         {actions}
         {identity?.onPress ? (

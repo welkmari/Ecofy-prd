@@ -11,6 +11,7 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { AppHeader, AppHeaderAction } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
+import { sizes } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { formatDate } from '@/shared/date';
 import { formatMoney } from '@/shared/money';
@@ -105,7 +106,7 @@ export function ActivityScreen({ onRetry, state = defaultState }: ActivityScreen
 const styles = StyleSheet.create({
   banner: { borderRadius: 10, marginTop: 12, paddingHorizontal: 14, paddingVertical: 12 },
   bannerText: { fontFamily: fontFamilies.regular, fontSize: 14, lineHeight: 20 },
-  content: { alignSelf: 'center', flex: 1, maxWidth: 430, paddingHorizontal: 16, width: '100%' },
+  content: { alignSelf: 'center', flex: 1, maxWidth: sizes.screenMaxWidth, paddingHorizontal: sizes.mobileGutter, width: '100%' },
   list: { flex: 1, marginTop: 12 },
   retry: { alignItems: 'center', borderRadius: 12, borderWidth: 1, justifyContent: 'center', marginTop: 16, minHeight: 48, paddingHorizontal: 20 },
   retryLabel: { fontFamily: fontFamilies.semibold, fontSize: 15 },

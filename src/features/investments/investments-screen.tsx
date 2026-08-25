@@ -9,6 +9,7 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
+import { sizes } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { formatDate } from '@/shared/date';
 import { AssetAllocationCard } from './components/asset-allocation-card';
@@ -37,9 +38,9 @@ export function InvestmentsScreen({ onExplore, onRetry, onViewAllQuotes, state =
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <SafeAreaView edges={['top']} style={styles.safeArea}>
+        <View style={styles.headerContainer}><AppHeader /></View>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Box style={styles.content}>
-            <AppHeader />
             <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Investments</Text>
             {snapshot && (state.status === 'offline' || state.status === 'stale') ? (
               <View accessibilityLiveRegion="polite" style={[styles.banner, { backgroundColor: colors.surfaceSubtle }]}>
@@ -75,10 +76,11 @@ export function InvestmentsScreen({ onExplore, onRetry, onViewAllQuotes, state =
 const styles = StyleSheet.create({
   banner: { borderRadius: 10, marginTop: 12, paddingHorizontal: 14, paddingVertical: 12 },
   bannerText: { fontFamily: fontFamilies.regular, fontSize: 14, lineHeight: 20 },
-  content: { maxWidth: 430, paddingHorizontal: 16, width: '100%' },
+  content: { maxWidth: sizes.screenMaxWidth, paddingHorizontal: sizes.mobileGutter, width: '100%' },
   disclosureBody: { fontFamily: fontFamilies.regular, fontSize: 13, lineHeight: 19 },
   disclosureTitle: { fontFamily: fontFamilies.semibold, fontSize: 15, lineHeight: 21 },
   flow: { gap: 16, marginTop: 16 },
+  headerContainer: { alignSelf: 'center', maxWidth: sizes.screenMaxWidth, paddingHorizontal: sizes.mobileGutter, width: '100%' },
   marketDisclosure: { borderTopWidth: StyleSheet.hairlineWidth, gap: 4, paddingHorizontal: 4, paddingTop: 16 },
   retry: { alignItems: 'center', borderRadius: 12, borderWidth: 1, justifyContent: 'center', marginTop: 16, minHeight: 48, paddingHorizontal: 20 },
   retryLabel: { fontFamily: fontFamilies.semibold, fontSize: 15 },

@@ -9,6 +9,7 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
+import { sizes } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { formatDate } from '@/shared/date';
 import { LogoutButton } from './components/logout-button';
@@ -69,8 +70,8 @@ export function ProfileScreen({ onLogout, onOpenCards, onOpenSetting, onRetry, s
 const styles = StyleSheet.create({
   banner: { borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12 },
   bannerText: { fontFamily: fontFamilies.regular, fontSize: 14, lineHeight: 20 },
-  content: { gap: 24, maxWidth: 430, paddingHorizontal: 16, paddingTop: 8, width: '100%' },
-  headerContainer: { alignSelf: 'center', maxWidth: 430, paddingHorizontal: 16, width: '100%' },
+  content: { gap: 24, maxWidth: sizes.screenMaxWidth, paddingHorizontal: sizes.mobileGutter, paddingTop: 8, width: '100%' },
+  headerContainer: { alignSelf: 'center', maxWidth: sizes.screenMaxWidth, paddingHorizontal: sizes.mobileGutter, width: '100%' },
   retry: { alignItems: 'center', borderRadius: 12, borderWidth: 1, justifyContent: 'center', marginTop: 16, minHeight: 48, paddingHorizontal: 20 },
   retryLabel: { fontFamily: fontFamilies.semibold, fontSize: 15 },
   safeArea: { flex: 1 },

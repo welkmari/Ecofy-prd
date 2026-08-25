@@ -11,7 +11,7 @@ import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { elevation } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
-import { formatDashboardMoney } from '../model/format-dashboard-money';
+import { formatMoney } from '@/shared/money';
 import type { DashboardSummary } from '../model/dashboard.types';
 
 const balancePalette = {
@@ -47,7 +47,7 @@ type BalanceCardProps = {
 
 export function BalanceCard({ privacy, summary }: BalanceCardProps) {
   const { colors, isDark } = useAppTheme();
-  const balance = formatDashboardMoney(summary.balance);
+  const balance = formatMoney(summary.balance, 'en-US');
   const trend = summary.trendBasisPoints / 100;
   const isHidden = privacy === 'hidden';
   return (

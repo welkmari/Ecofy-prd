@@ -8,7 +8,7 @@ import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { elevation } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
-import { formatDashboardMoney } from '../model/format-dashboard-money';
+import { formatMoney } from '@/shared/money';
 import type { DashboardTransaction } from '../model/dashboard.types';
 
 const toneColors = { blue: '#D6EBFF', orange: '#FFD7D4', green: '#39E787', purple: '#E7E8EA' };
@@ -18,7 +18,7 @@ function TransactionRow({ transaction }: { transaction: DashboardTransaction }) 
   const { colors } = useAppTheme();
   const Icon = transaction.icon;
   const positive = transaction.amount.minorUnits > 0;
-  const amount = formatDashboardMoney(transaction.amount, true);
+  const amount = formatMoney(transaction.amount, 'en-US', { signDisplay: 'exceptZero' });
   return (
     <Pressable accessibilityLabel={`${transaction.title}, ${amount}, ${transaction.occurredAtLabel}, details unavailable in this preview`} accessibilityRole="button" accessibilityState={{ disabled: true }} disabled style={styles.row}>
       <View style={[styles.icon, { backgroundColor: toneColors[transaction.tone] }]}>
@@ -42,7 +42,7 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
   return (
     <VStack style={[styles.section, { backgroundColor: colors.surface, borderColor: colors.borderSubtle, shadowColor: colors.shadow }, !isDark && styles.sectionLight]}>
       <HStack style={styles.heading}>
-        <Text accessibilityRole="header" style={[styles.headingText, { color: colors.text }]}>Recent Transactions</Text>
+        <Text style={[styles.headingText, { color: colors.text }]}>Recent Transactions</Text>
         <Pressable accessibilityLabel="Search transactions, unavailable in this preview" accessibilityRole="button" accessibilityState={{ disabled: true }} disabled style={styles.seeAll}>
           <MagnifyingGlassIcon color={colors.textSecondary} size={20} weight="bold" />
         </Pressable>

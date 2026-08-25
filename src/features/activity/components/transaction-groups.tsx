@@ -6,6 +6,7 @@ import { HStack } from '@ui/hstack';
 import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
+import { elevation } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { formatRelativeDate } from '@/shared/date';
 import { formatMoney } from '@/shared/money';
@@ -74,7 +75,7 @@ export function TransactionGroups({ emptyMessage = 'No transactions found.', gro
       maxToRenderPerBatch={12}
       removeClippedSubviews
       renderItem={({ index, item, section }) => <TransactionRow showDivider={index < section.data.length - 1} transaction={item} />}
-      renderSectionFooter={() => <View style={[styles.sectionFooter, { backgroundColor: colors.surface, borderColor: colors.border }, !isDark && styles.lightCard]} />}
+      renderSectionFooter={() => <View style={[styles.sectionFooter, { backgroundColor: colors.surface, borderColor: colors.border, shadowColor: colors.shadow }, !isDark && styles.lightCard]} />}
       renderSectionHeader={({ section }) => (
         <View style={[styles.sectionHeader, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Text style={[styles.groupLabel, { color: colors.textSecondary }]}>{section.label}</Text>
@@ -100,7 +101,7 @@ const styles = StyleSheet.create({
   emptyState: { alignItems: 'center', borderRadius: 16, borderWidth: 1, gap: 6, marginTop: 12, paddingHorizontal: 24, paddingVertical: 32 },
   emptyTitle: { fontFamily: fontFamilies.semibold, fontSize: 18, lineHeight: 24 },
   groupLabel: { fontFamily: fontFamilies.bold, fontSize: 12, letterSpacing: 0.8 },
-  lightCard: { elevation: 2, shadowColor: '#1A2B3C', shadowOffset: { height: 3, width: 0 }, shadowOpacity: 0.06, shadowRadius: 8 },
+  lightCard: { ...elevation.card },
   metaLine: { alignItems: 'center', gap: 4, marginTop: 3, minWidth: 0 },
   row: { alignItems: 'center', minHeight: 80, paddingHorizontal: 24 },
   rowSurface: { borderLeftWidth: 1, borderRightWidth: 1 },

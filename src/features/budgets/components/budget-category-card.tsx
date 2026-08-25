@@ -8,6 +8,7 @@ import { HStack } from '@ui/hstack';
 import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
+import { elevation } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { formatMoney, subtractMoney } from '@/shared/money';
 import type { BudgetCategory } from '../model/budget.types';
@@ -26,7 +27,7 @@ export function BudgetCategoryCard({ category, remainingDays }: { category: Budg
   const iconBackground = category.tone === 'danger' ? colors.dangerSurface : isDark ? colors.surfaceElevated : colors.surfaceSubtle;
 
   return (
-    <VStack style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+    <VStack style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border, shadowColor: colors.shadow }, !isDark && styles.cardLight]}>
       <HStack style={styles.titleRow}>
         <HStack style={styles.categoryName}>
           <View style={[styles.iconWell, { backgroundColor: iconBackground }]}>
@@ -54,6 +55,7 @@ export function BudgetCategoryCard({ category, remainingDays }: { category: Budg
 
 const styles = StyleSheet.create({
   card: { borderRadius: 12, borderWidth: 1, gap: 24, padding: 24 },
+  cardLight: { ...elevation.card },
   titleRow: { alignItems: 'center', justifyContent: 'space-between' },
   categoryName: { alignItems: 'center', flex: 1, gap: 12 },
   iconWell: { alignItems: 'center', borderRadius: 22, height: 44, justifyContent: 'center', width: 44 },

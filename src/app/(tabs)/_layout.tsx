@@ -27,11 +27,11 @@ export default function AppTabsLayout() {
         const Icon = tabIcons[route.name as keyof typeof tabIcons];
         return {
           headerShown: false,
-          tabBarActiveTintColor: colors.action,
+          tabBarActiveTintColor: colors.linkText,
           tabBarInactiveTintColor: colors.textSecondary,
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.iconContainer, focused && { backgroundColor: colors.action }]}>
-              <Icon color={focused ? colors.onPrimary : String(color)} size={22} weight={focused ? 'fill' : 'regular'} />
+              <Icon color={focused ? colors.actionText : String(color)} size={22} weight={focused ? 'fill' : 'regular'} />
             </View>
           ),
           tabBarItemStyle: {

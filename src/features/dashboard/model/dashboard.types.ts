@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react';
 import type { IconProps } from 'phosphor-react-native';
 
+import type { Money } from '@/shared/money';
+
 export type DashboardTransaction = {
   id: string;
   title: string;
@@ -10,11 +12,6 @@ export type DashboardTransaction = {
   occurredAtLabel: string;
   icon: ComponentType<IconProps>;
   tone: 'blue' | 'orange' | 'green' | 'purple';
-};
-
-export type Money = {
-  currency: 'USD';
-  minorUnits: number;
 };
 
 export type WeeklySpend = {

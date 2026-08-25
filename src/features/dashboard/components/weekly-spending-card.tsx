@@ -9,7 +9,7 @@ import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { elevation } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
-import { formatDashboardMoney } from '../model/format-dashboard-money';
+import { formatMoney } from '@/shared/money';
 import type { WeeklySpend } from '../model/dashboard.types';
 
 type WeeklySpendingCardProps = {
@@ -18,20 +18,35 @@ type WeeklySpendingCardProps = {
 
 export function WeeklySpendingCard({ spending }: WeeklySpendingCardProps) {
   const { colors, isDark } = useAppTheme();
-  const maxAmount = Math.max(0, ...spending.map(({ amount }) => amount.minorUnits));
-  const totalMinorUnits = spending.reduce((total, { amount }) => total + amount.minorUnits, 0);
-  const currency = spending[0]?.amount.currency ?? 'USD';
-  const total = formatDashboardMoney({ currency, minorUnits: totalMinorUnits });
-  const highestDay = spending.find(({ amount }) => amount.minorUnits === maxAmount);
-  const chartLabel = highestDay
-    ? `${total} spent this week. Highest spending was ${highestDay.dayLabel} at ${formatDashboardMoney(highestDay.amount)}.`
-    : 'No spending recorded this week.';
+  const currencies = new Set(spending.map(({ amount }) => amount.currency));
+  const hasMixedCurrencies = currencies.size > 1;
+  const currency = spending[0]?.amount.currency;
+  const maxByCurrency = spending.reduce<Map<string, number>>((maximums, { amount }) => {
+    maximums.set(amount.currency, Math.max(maximums.get(amount.currency) ?? 0, amount.minorUnits));
+    return maximums;
+  }, new Map());
+  const maxAmount = currency ? maxByCurrency.get(currency) ?? 0 : 0;
+  const totalMinorUnits = hasMixedCurrencies
+    ? null
+    : spending.reduce((total, { amount }) => total + amount.minorUnits, 0);
+  const formattedTotal = currency && totalMinorUnits !== null
+    ? formatMoney({ currency, minorUnits: totalMinorUnits }, 'en-US')
+    : null;
+  const totalLabel = formattedTotal ? `${formattedTotal} total` : 'Multiple currencies';
+  const highestDay = hasMixedCurrencies
+    ? undefined
+    : spending.find(({ amount }) => amount.minorUnits === maxAmount);
+  const chartLabel = hasMixedCurrencies
+    ? 'Spending is recorded in multiple currencies. A combined total and highest day are unavailable.'
+    : highestDay
+      ? `${formattedTotal} spent this week. Highest spending was ${highestDay.dayLabel} at ${formatMoney(highestDay.amount, 'en-US')}.`
+      : 'No spending recorded this week.';
   return (
     <Box style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.borderSubtle, shadowColor: colors.shadow }, !isDark && styles.cardLight]}>
       <HStack style={styles.heading}>
         <VStack style={styles.titleGroup}>
-          <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Weekly Spending</Text>
-          <Text style={[styles.total, { color: colors.textSecondary }]}>{total} total</Text>
+          <Text style={[styles.title, { color: colors.text }]}>Weekly Spending</Text>
+          <Text style={[styles.total, { color: colors.textSecondary }]}>{totalLabel}</Text>
         </VStack>
         <Pressable accessibilityLabel="View report, unavailable in this preview" accessibilityRole="button" accessibilityState={{ disabled: true }} disabled style={styles.reportButton}>
           <Text style={[styles.reportLabel, { color: colors.linkText }]}>View Report</Text>
@@ -44,8 +59,9 @@ export function WeeklySpendingCard({ spending }: WeeklySpendingCardProps) {
         </View>
       ) : <HStack accessibilityLabel={chartLabel} accessibilityRole="image" style={styles.chart}>
         {spending.map(({ amount, day, dayLabel }) => {
-          const isHighest = amount.minorUnits === maxAmount;
-          const height = `${Math.max(12, Math.round((amount.minorUnits / Math.max(1, maxAmount)) * 100))}%` as const;
+          const currencyMaximum = maxByCurrency.get(amount.currency) ?? 0;
+          const isHighest = !hasMixedCurrencies && amount.minorUnits === maxAmount;
+          const height = `${Math.max(12, Math.round((amount.minorUnits / Math.max(1, currencyMaximum)) * 100))}%` as const;
 
           return (
             <VStack accessibilityElementsHidden importantForAccessibility="no-hide-descendants" key={dayLabel} style={styles.column}>
