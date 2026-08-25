@@ -18,6 +18,7 @@ type HeaderIcon = ComponentType<ComponentProps<typeof ArrowLeftIcon>>;
 
 type AppHeaderActionProps = {
   accessibilityLabel: string;
+  disabled?: boolean;
   icon: HeaderIcon;
   onPress: () => void;
 };
@@ -51,11 +52,17 @@ export function AppHeader(props: AppHeaderProps) {
   );
 }
 
-export function AppHeaderAction({ accessibilityLabel, icon: Icon, onPress }: AppHeaderActionProps) {
+export function AppHeaderAction({ accessibilityLabel, disabled = false, icon: Icon, onPress }: AppHeaderActionProps) {
   const { colors } = useAppTheme();
   return (
-    <Pressable accessibilityLabel={accessibilityLabel} accessibilityRole="button" onPress={onPress} style={styles.iconButton}>
-      <Icon color={colors.text} size={22} weight="bold" />
+    <Pressable
+      accessibilityLabel={accessibilityLabel}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[styles.iconButton, disabled && styles.disabled]}>
+      <Icon color={disabled ? colors.disabled : colors.text} size={22} weight="bold" />
     </Pressable>
   );
 }
@@ -65,6 +72,7 @@ const styles = StyleSheet.create({
   avatarLabel: { fontFamily: fontFamilies.bold, fontSize: 13 },
   avatarTarget: { alignItems: 'center', height: sizes.minimumTouchTarget, justifyContent: 'center', width: sizes.minimumTouchTarget },
   brand: { fontFamily: fontFamilies.bold, fontSize: 20, left: 0, letterSpacing: -0.3, position: 'absolute', right: 0, textAlign: 'center' },
+  disabled: { opacity: 0.72 },
   header: { alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth, minHeight: 64, position: 'relative', width: '100%' },
   iconButton: { alignItems: 'center', height: sizes.minimumTouchTarget, justifyContent: 'center', width: sizes.minimumTouchTarget },
   trailing: { alignItems: 'center', marginLeft: 'auto', marginRight: -spacing.sm },

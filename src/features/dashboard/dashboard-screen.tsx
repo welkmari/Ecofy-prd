@@ -15,6 +15,7 @@ import { ScrollView } from '@ui/scroll-view';
 import { VStack } from '@ui/vstack';
 import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
+import { sizes, spacing } from '@/design-system/tokens/layout';
 import { BalanceCard } from './components/balance-card';
 import { RecentTransactions } from './components/recent-transactions';
 import { WeeklySpendingCard } from './components/weekly-spending-card';
@@ -43,7 +44,7 @@ export function DashboardScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   safeArea: { flex: 1 },
-  scrollContent: { alignItems: 'center', paddingBottom: 24 },
-  content: { maxWidth: 430, paddingHorizontal: 16, width: '100%' },
-  flow: { gap: 24, marginTop: 24 },
+  scrollContent: { alignItems: 'center', paddingBottom: spacing.lg },
+  content: { maxWidth: 430, paddingHorizontal: sizes.mobileGutter, width: '100%' },
+  flow: { gap: spacing.lg, marginTop: spacing.lg },
 });

@@ -1,10 +1,7 @@
 @import "tailwindcss";
 @import 'uniwind';
-/* ─── UniWind theme variants ─────────────────────────────────────
-   Switched at runtime via Uniwind.setTheme('light' | 'dark' | 'adaptive').
-   Variable values match the nativewind config.ts tokens so that the
-   same Tailwind utility classes (bg-primary, text-foreground, etc.)
-   produce identical output regardless of styling engine.                */
+/* Web adapter for src/design-system/tokens/colors.ts.
+   Keep role names and RGB values aligned with that canonical native theme. */
 @layer theme {
   :root {
     @variant light {
@@ -21,10 +18,15 @@
       --destructive: 186 26 26;
       --foreground: 25 28 29;
       --border: 196 198 205;
+      --border-subtle: 228 230 234;
       --input: 196 198 205;
       --ring: 52 152 219;
-      --accent: 52 152 219;
-      --accent-foreground: 255 255 255;
+      --action: 52 152 219;
+      --action-text: 0 44 71;
+      --link-text: 0 99 151;
+      --success: 46 204 113;
+      --success-text: 0 82 40;
+      --disabled: 114 119 127;
     }
 
     @variant dark {
@@ -41,9 +43,14 @@
       --destructive: 255 77 77;
       --foreground: 255 255 255;
       --border: 30 41 59;
+      --border-subtle: 37 49 61;
       --input: 30 41 59;
-      --accent: 52 152 219;
-      --accent-foreground: 255 255 255;
+      --action: 52 152 219;
+      --action-text: 0 44 71;
+      --link-text: 146 204 255;
+      --success: 46 204 113;
+      --success-text: 74 225 131;
+      --disabled: 148 163 184;
       --ring: 146 204 255;
     }
   }
@@ -66,8 +73,15 @@
   --color-destructive: rgb(var(--destructive));
   --color-foreground: rgb(var(--foreground));
   --color-border: rgb(var(--border));
+  --color-border-subtle: rgb(var(--border-subtle));
   --color-input: rgb(var(--input));
   --color-ring: rgb(var(--ring));
-  --color-accent: rgb(var(--accent));
-  --color-accent-foreground: rgb(var(--accent-foreground));
+  --color-accent: rgb(var(--action));
+  --color-accent-foreground: rgb(var(--action-text));
+  --color-action: rgb(var(--action));
+  --color-action-text: rgb(var(--action-text));
+  --color-link: rgb(var(--link-text));
+  --color-success: rgb(var(--success));
+  --color-success-text: rgb(var(--success-text));
+  --color-disabled: rgb(var(--disabled));
 }

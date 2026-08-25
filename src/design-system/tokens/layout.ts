@@ -21,3 +21,18 @@ export const sizes = {
   contentMaxWidth: 1200,
   mobileGutter: 16,
 } as const;
+
+export const elevation = {
+  card: {
+    elevation: 2,
+    shadowOffset: { height: 3, width: 0 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+  },
+  hero: {
+    elevation: 5,
+    shadowOffset: { height: 5, width: 0 },
+    shadowOpacity: 0.14,
+    shadowRadius: 10,
+  },
+} as const;
