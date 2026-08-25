@@ -41,6 +41,7 @@ export default function AppTabsLayout() {
           tabBarLabelStyle: {
             fontFamily: fontFamilies.medium,
             fontSize: 11,
+            lineHeight: 14,
           },
           tabBarStyle: {
             backgroundColor: colors.surface,
@@ -53,7 +54,10 @@ export default function AppTabsLayout() {
       }}>
       <Tabs.Screen name="index" options={{ title: 'Início' }} />
       <Tabs.Screen name="activity" options={{ title: 'Atividade' }} />
-      <Tabs.Screen name="budgets" options={{ title: 'Orçamentos' }} />
+      <Tabs.Screen
+        name="budgets"
+        options={{ tabBarAccessibilityLabel: 'Orçamentos', title: 'Metas' }}
+      />
       <Tabs.Screen name="invest" options={{ title: 'Investir' }} />
       <Tabs.Screen name="more" options={{ title: 'Perfil' }} />
     </Tabs>
