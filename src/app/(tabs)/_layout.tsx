@@ -56,7 +56,7 @@ export default function AppTabsLayout() {
       <Tabs.Screen name="activity" options={{ title: 'Atividade' }} />
       <Tabs.Screen
         name="budgets"
-        options={{ tabBarAccessibilityLabel: 'Orçamentos', title: 'Metas' }}
+        options={{ tabBarAccessibilityLabel: 'Metas', title: 'Metas' }}
       />
       <Tabs.Screen name="invest" options={{ title: 'Investir' }} />
       <Tabs.Screen name="more" options={{ title: 'Perfil' }} />
