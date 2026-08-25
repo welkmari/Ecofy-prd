@@ -1,7 +1,20 @@
 type DateFormatOptions = Intl.DateTimeFormatOptions & { timeZone: string };
 
+const dateTimeFormatters = new Map<string, Intl.DateTimeFormat>();
+
+function getDateTimeFormatter(locale: string, options: DateFormatOptions) {
+  const optionKey = JSON.stringify(Object.entries(options).sort(([left], [right]) => left.localeCompare(right)));
+  const key = `${locale}|${optionKey}`;
+  const cached = dateTimeFormatters.get(key);
+  if (cached) return cached;
+
+  const formatter = new Intl.DateTimeFormat(locale, options);
+  dateTimeFormatters.set(key, formatter);
+  return formatter;
+}
+
 export function formatDate(timestamp: string, locale: string, options: DateFormatOptions) {
-  return new Intl.DateTimeFormat(locale, options).format(new Date(timestamp));
+  return getDateTimeFormatter(locale, options).format(new Date(timestamp));
 }
 
 export function formatRelativeDate(

@@ -3,16 +3,33 @@ export type Money = Readonly<{
   minorUnits: number;
 }>;
 
+const numberFormatters = new Map<string, Intl.NumberFormat>();
+
+function getNumberFormatter(
+  locale: string,
+  currency: string,
+  options: Omit<Intl.NumberFormatOptions, 'currency' | 'style'>,
+) {
+  const optionKey = JSON.stringify(Object.entries(options).sort(([left], [right]) => left.localeCompare(right)));
+  const key = `${locale}|${currency}|${optionKey}`;
+  const cached = numberFormatters.get(key);
+  if (cached) return cached;
+
+  const formatter = new Intl.NumberFormat(locale, {
+    currency,
+    style: 'currency',
+    ...options,
+  });
+  numberFormatters.set(key, formatter);
+  return formatter;
+}
+
 export function formatMoney(
   money: Money,
   locale: string,
   options: Omit<Intl.NumberFormatOptions, 'currency' | 'style'> = {},
 ) {
-  return new Intl.NumberFormat(locale, {
-    currency: money.currency,
-    style: 'currency',
-    ...options,
-  }).format(money.minorUnits / 100);
+  return getNumberFormatter(locale, money.currency, options).format(money.minorUnits / 100);
 }
 
 export function subtractMoney(minuend: Money, subtrahend: Money): Money {

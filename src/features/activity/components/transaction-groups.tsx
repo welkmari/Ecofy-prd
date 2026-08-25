@@ -27,7 +27,7 @@ function TransactionRow({ showDivider, transaction }: { showDivider: boolean; tr
 
   return (
     <View style={[styles.rowSurface, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <HStack accessibilityLabel={`${transaction.title}, ${transaction.category}, ${amountLabel}`} style={styles.row}>
+      <HStack style={styles.row}>
         <View style={[styles.transactionIcon, { backgroundColor: (isDark ? darkTone : lightTone)[transaction.tone] }]}>
           <Icon color={(isDark ? darkIcon : lightIcon)[transaction.tone]} size={22} weight="fill" />
         </View>

@@ -22,7 +22,7 @@ export function BudgetCategoryCard({ category, remainingDays }: { category: Budg
   const spentLabel = formatMoney(category.spent, 'en-US', { maximumFractionDigits: 2 });
   const limitLabel = formatMoney(category.limit, 'en-US', { maximumFractionDigits: 2 });
   const remainingLabel = formatMoney(remaining, 'en-US', { maximumFractionDigits: 2 });
-  const accent = category.tone === 'danger' ? colors.danger : category.tone === 'success' ? colors.success : colors.action;
+  const accent = category.tone === 'danger' ? colors.danger : category.tone === 'success' ? colors.successText : colors.action;
   const iconBackground = category.tone === 'danger' ? colors.dangerSurface : isDark ? colors.surfaceElevated : colors.surfaceSubtle;
 
   return (

@@ -71,9 +71,9 @@ export function CardsScreen({ onBack, onRetry, onViewAllPurchases, state = defau
 const styles = StyleSheet.create({
   banner: { borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12 },
   bannerText: { fontFamily: fontFamilies.regular, fontSize: 14, lineHeight: 20 },
-  content: { gap: 24, maxWidth: 430, paddingHorizontal: 16, paddingTop: 28, width: '100%' },
+  content: { gap: 24, maxWidth: 430, paddingHorizontal: 16, paddingTop: 8, width: '100%' },
   headerContainer: { alignSelf: 'center', maxWidth: 430, paddingHorizontal: 16, width: '100%' },
-  heading: { gap: 8 },
+  heading: { gap: 4 },
   retry: { alignItems: 'center', borderRadius: 12, borderWidth: 1, justifyContent: 'center', marginTop: 16, minHeight: 48, paddingHorizontal: 20 },
   retryLabel: { fontFamily: fontFamilies.semibold, fontSize: 15 },
   safeArea: { flex: 1 },
