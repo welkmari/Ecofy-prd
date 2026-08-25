@@ -22,7 +22,7 @@ type HeaderIcon = ComponentType<ComponentProps<typeof ListIcon>>;
 type AppHeaderActionProps = {
   accessibilityLabel: string;
   icon: HeaderIcon;
-  onPress?: () => void;
+  onPress: () => void;
 };
 
 export function AppHeader({ actions, leading = 'none', onAvatarPress, onLeadingPress }: AppHeaderProps) {
@@ -37,7 +37,7 @@ export function AppHeader({ actions, leading = 'none', onAvatarPress, onLeadingP
           <LeadingIcon color={colors.text} size={24} weight="bold" />
         </Pressable>
       )}
-      <Text accessibilityRole="header" style={[styles.brand, { color: colors.text }]}>Ecofy</Text>
+      <Text accessibilityRole="header" pointerEvents="none" style={[styles.brand, { color: colors.text }]}>Ecofy</Text>
       <HStack style={styles.trailing}>
         {actions}
         {onAvatarPress ? (
@@ -67,8 +67,8 @@ const styles = StyleSheet.create({
   avatar: { alignItems: 'center', borderRadius: radii.full, height: 36, justifyContent: 'center', width: 36 },
   avatarLabel: { fontFamily: fontFamilies.bold, fontSize: 13 },
   avatarTarget: { alignItems: 'center', height: sizes.minimumTouchTarget, justifyContent: 'center', width: sizes.minimumTouchTarget },
-  brand: { flex: 1, fontFamily: fontFamilies.bold, fontSize: 20, letterSpacing: -0.3, marginLeft: spacing.xs },
-  header: { alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth, minHeight: 64, width: '100%' },
+  brand: { fontFamily: fontFamilies.bold, fontSize: 20, left: 0, letterSpacing: -0.3, position: 'absolute', right: 0, textAlign: 'center' },
+  header: { alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth, minHeight: 64, position: 'relative', width: '100%' },
   iconButton: { alignItems: 'center', height: sizes.minimumTouchTarget, justifyContent: 'center', width: sizes.minimumTouchTarget },
-  trailing: { alignItems: 'center', marginRight: -spacing.sm },
+  trailing: { alignItems: 'center', marginLeft: 'auto', marginRight: -spacing.sm },
 });

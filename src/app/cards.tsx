@@ -4,5 +4,6 @@ import { CardsScreen } from '@/features/cards';
 
 export default function CardsRoute() {
   const router = useRouter();
-  return <CardsScreen onBack={() => router.back()} />;
+  const handleBack = () => router.canGoBack() ? router.back() : router.replace('/');
+  return <CardsScreen onBack={handleBack} />;
 }

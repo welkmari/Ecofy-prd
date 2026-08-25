@@ -9,7 +9,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 import { StatusBar } from 'expo-status-bar';
 import { FunnelSimpleIcon } from 'phosphor-react-native/src/icons/FunnelSimple';
 import { MagnifyingGlassIcon } from 'phosphor-react-native/src/icons/MagnifyingGlass';
-import { ScrollView, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Box } from '@ui/box';
@@ -23,6 +24,9 @@ import { TransactionGroups } from './components/transaction-groups';
 
 export function ActivityScreen() {
   const { colors, isDark } = useAppTheme();
+  const [filtersVisible, setFiltersVisible] = useState(true);
+  const [searchVisible, setSearchVisible] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   return (
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -32,12 +36,23 @@ export function ActivityScreen() {
           <VStack style={styles.content}>
             <AppHeader actions={(
               <>
-                <AppHeaderAction accessibilityLabel="Buscar transações" icon={MagnifyingGlassIcon} />
-                <AppHeaderAction accessibilityLabel="Filtrar transações" icon={FunnelSimpleIcon} />
+                <AppHeaderAction accessibilityLabel={searchVisible ? 'Fechar busca' : 'Buscar transações'} icon={MagnifyingGlassIcon} onPress={() => setSearchVisible((visible) => !visible)} />
+                <AppHeaderAction accessibilityLabel={filtersVisible ? 'Ocultar filtros' : 'Mostrar filtros'} icon={FunnelSimpleIcon} onPress={() => setFiltersVisible((visible) => !visible)} />
               </>
             )} />
+            {searchVisible ? (
+              <TextInput
+                accessibilityLabel="Buscar no extrato"
+                autoFocus
+                onChangeText={setSearchQuery}
+                placeholder="Buscar por nome ou categoria"
+                placeholderTextColor={colors.textSecondary}
+                style={[styles.searchInput, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]}
+                value={searchQuery}
+              />
+            ) : null}
             <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Transactions</Text>
-            <AccountFilterStrip />
+            {filtersVisible ? <AccountFilterStrip /> : null}
             <TransactionGroups />
           </VStack>
         </ScrollView>
@@ -51,5 +66,6 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   screen: { flex: 1 },
   scrollContent: { flexGrow: 1 },
+  searchInput: { borderRadius: 12, borderWidth: 1, fontFamily: fontFamilies.regular, fontSize: 16, minHeight: 48, paddingHorizontal: 16 },
   title: { fontFamily: fontFamilies.bold, fontSize: 26, lineHeight: 34, marginBottom: 12, marginTop: 8 },
 });

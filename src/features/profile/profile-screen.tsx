@@ -20,9 +20,9 @@ import { ProfileIdentityCard } from './components/profile-identity-card';
 import { ProfileSettingsList } from './components/profile-settings-list';
 import { profileSnapshot } from './data/profile.mock';
 
-export type ProfileScreenProps = { onLogout?: () => void };
+export type ProfileScreenProps = { onLogout?: () => void; onOpenCards?: () => void };
 
-export function ProfileScreen({ onLogout }: ProfileScreenProps) {
+export function ProfileScreen({ onLogout, onOpenCards }: ProfileScreenProps) {
   const { colors, isDark } = useAppTheme();
   return (
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -34,7 +34,7 @@ export function ProfileScreen({ onLogout }: ProfileScreenProps) {
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <VStack style={styles.content}>
             <ProfileIdentityCard profile={profileSnapshot} />
-            <ProfileSettingsList settings={profileSnapshot.settings} />
+            <ProfileSettingsList onOpenCards={onOpenCards} settings={profileSnapshot.settings} />
             <LogoutButton onPress={onLogout} />
           </VStack>
         </ScrollView>
