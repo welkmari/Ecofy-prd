@@ -15,11 +15,11 @@ import { Pressable } from '@ui/pressable';
 import { ScrollView } from '@ui/scroll-view';
 import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
+import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { budgetCategories } from './data/budgets.demo';
 import { BudgetCategoryCard } from './components/budget-category-card';
-import { BudgetHeader } from './components/budget-header';
 import { BudgetInsightCard } from './components/budget-insight-card';
 
 export function BudgetsScreen() {
@@ -28,7 +28,7 @@ export function BudgetsScreen() {
   return (
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
       <SafeAreaView edges={['top']} style={styles.safeArea}>
-        <BudgetHeader />
+        <AppHeader />
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <VStack style={styles.content}>
             <VStack style={styles.heading}>

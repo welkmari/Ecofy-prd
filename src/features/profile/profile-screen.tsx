@@ -7,12 +7,13 @@ FORM: composição fixada pela tela Profile & Settings do Stitch; seed: stitch-p
 FINISH: The result should feel intentional, distinctive, coherent, and product-ready.
 */
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Box } from '@ui/box';
 import { ScrollView } from '@ui/scroll-view';
 import { VStack } from '@ui/vstack';
+import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { LogoutButton } from './components/logout-button';
 import { ProfileIdentityCard } from './components/profile-identity-card';
@@ -27,6 +28,9 @@ export function ProfileScreen({ onLogout }: ProfileScreenProps) {
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <SafeAreaView edges={['top']} style={styles.safeArea}>
+        <View style={styles.headerContainer}>
+          <AppHeader />
+        </View>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <VStack style={styles.content}>
             <ProfileIdentityCard profile={profileSnapshot} />
@@ -44,4 +48,5 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   scrollContent: { alignItems: 'center', paddingBottom: 32 },
   content: { gap: 24, maxWidth: 430, paddingHorizontal: 16, paddingTop: 24, width: '100%' },
+  headerContainer: { alignSelf: 'center', maxWidth: 430, paddingHorizontal: 16, width: '100%' },
 });

@@ -7,16 +7,18 @@ FORM: extensão fiel da tela de extrato do Stitch; seed: stitch-activity-v1.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 */
 import { StatusBar } from 'expo-status-bar';
+import { FunnelSimpleIcon } from 'phosphor-react-native/src/icons/FunnelSimple';
+import { MagnifyingGlassIcon } from 'phosphor-react-native/src/icons/MagnifyingGlass';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Box } from '@ui/box';
 import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
+import { AppHeader, AppHeaderAction } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { AccountFilterStrip } from './components/account-filter-strip';
-import { ActivityHeader } from './components/activity-header';
 import { TransactionGroups } from './components/transaction-groups';
 
 export function ActivityScreen() {
@@ -28,7 +30,12 @@ export function ActivityScreen() {
       <SafeAreaView edges={['top']} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <VStack style={styles.content}>
-            <ActivityHeader />
+            <AppHeader actions={(
+              <>
+                <AppHeaderAction accessibilityLabel="Buscar transações" icon={MagnifyingGlassIcon} />
+                <AppHeaderAction accessibilityLabel="Filtrar transações" icon={FunnelSimpleIcon} />
+              </>
+            )} />
             <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Transactions</Text>
             <AccountFilterStrip />
             <TransactionGroups />
