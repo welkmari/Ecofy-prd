@@ -8,7 +8,6 @@ import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { elevation } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
-import { recentTransactions } from '../data/dashboard.mock';
 import { formatDashboardMoney } from '../model/format-dashboard-money';
 import type { DashboardTransaction } from '../model/dashboard.types';
 
@@ -34,7 +33,11 @@ function TransactionRow({ transaction }: { transaction: DashboardTransaction }) 
   );
 }
 
-export function RecentTransactions() {
+type RecentTransactionsProps = {
+  transactions: readonly DashboardTransaction[];
+};
+
+export function RecentTransactions({ transactions }: RecentTransactionsProps) {
   const { colors, isDark } = useAppTheme();
   return (
     <VStack style={[styles.section, { backgroundColor: colors.surface, borderColor: colors.borderSubtle, shadowColor: colors.shadow }, !isDark && styles.sectionLight]}>
@@ -45,16 +48,18 @@ export function RecentTransactions() {
         </Pressable>
       </HStack>
       <VStack style={styles.list}>
-        {recentTransactions.map((transaction, index) => (
+        {transactions.length === 0 ? (
+          <Text accessibilityLiveRegion="polite" style={[styles.emptyText, { color: colors.textSecondary }]}>No recent transactions yet.</Text>
+        ) : transactions.map((transaction, index) => (
           <View key={transaction.id}>
             <TransactionRow transaction={transaction} />
-            {index < recentTransactions.length - 1 && <View style={[styles.divider, { backgroundColor: colors.surfaceElevated }]} />}
+            {index < transactions.length - 1 && <View style={[styles.divider, { backgroundColor: colors.surfaceElevated }]} />}
           </View>
         ))}
       </VStack>
-      <Pressable accessibilityLabel="View all transactions, unavailable in this preview" accessibilityRole="button" accessibilityState={{ disabled: true }} disabled style={[styles.viewAll, { borderColor: colors.border }]}>
+      {transactions.length > 0 && <Pressable accessibilityLabel="View all transactions, unavailable in this preview" accessibilityRole="button" accessibilityState={{ disabled: true }} disabled style={[styles.viewAll, { borderColor: colors.border }]}>
         <Text style={[styles.viewAllText, { color: colors.text }]}>View All Transactions</Text>
-      </Pressable>
+      </Pressable>}
     </VStack>
   );
 }
@@ -73,6 +78,7 @@ const styles = StyleSheet.create({
   meta: { fontFamily: fontFamilies.regular, fontSize: 14, marginTop: 2 },
   value: { fontFamily: fontFamilies.medium, fontSize: 16, fontVariant: ['tabular-nums'] },
   divider: { height: 1, marginLeft: 56 },
+  emptyText: { fontFamily: fontFamilies.regular, fontSize: 14, lineHeight: 20, paddingBottom: 32, paddingTop: 24, textAlign: 'center' },
   viewAll: { alignItems: 'center', borderRadius: 12, borderWidth: 1, justifyContent: 'center', marginBottom: 24, marginHorizontal: 24, marginTop: 12, minHeight: 48, opacity: 0.72 },
   viewAllText: { fontFamily: fontFamilies.semibold, fontSize: 14 },
 });

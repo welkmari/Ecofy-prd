@@ -17,10 +17,18 @@ import { AppHeader } from '@/design-system/components/app-header';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { sizes, spacing } from '@/design-system/tokens/layout';
 import { BalanceCard } from './components/balance-card';
+import { DashboardNotice, DashboardStateFeedback } from './components/dashboard-state-feedback';
 import { RecentTransactions } from './components/recent-transactions';
 import { WeeklySpendingCard } from './components/weekly-spending-card';
+import { dashboardPreviewState } from './data/dashboard.mock';
+import type { DashboardScreenState } from './model/dashboard.types';
 
-export function DashboardScreen() {
+export type DashboardScreenProps = {
+  onRetry?: () => void;
+  state?: DashboardScreenState;
+};
+
+export function DashboardScreen({ onRetry, state = dashboardPreviewState }: DashboardScreenProps) {
   const { colors, isDark } = useAppTheme();
   return (
     <Box style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -28,11 +36,18 @@ export function DashboardScreen() {
       <SafeAreaView edges={['top']} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <View style={[styles.content, { backgroundColor: colors.background }]}>
-            <AppHeader />
+            <AppHeader title="Overview" />
             <VStack style={styles.flow}>
-              <BalanceCard />
-              <WeeklySpendingCard />
-              <RecentTransactions />
+              {state.status !== 'ready' ? <DashboardStateFeedback onRetry={onRetry} state={state} /> : (
+                <>
+                  {state.connection === 'offline' ? <DashboardNotice kind="offline" message={`You are offline. Showing saved information from ${state.data.updatedAtLabel}.`} /> : null}
+                  {state.freshness === 'stale' ? <DashboardNotice kind="stale" message={`This overview may be out of date. Last update: ${state.data.updatedAtLabel}.`} /> : null}
+                  {state.privacy === 'hidden' ? <DashboardNotice kind="privacy" message="Financial values are hidden on this screen." /> : null}
+                  <BalanceCard privacy={state.privacy} summary={state.data.summary} />
+                  <WeeklySpendingCard spending={state.data.weeklySpending} />
+                  <RecentTransactions transactions={state.data.recentTransactions} />
+                </>
+              )}
             </VStack>
           </View>
         </ScrollView>

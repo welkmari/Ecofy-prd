@@ -3,7 +3,7 @@ import { ForkKnifeIcon } from 'phosphor-react-native/src/icons/ForkKnife';
 import { MoneyIcon } from 'phosphor-react-native/src/icons/Money';
 import { ShoppingBagIcon } from 'phosphor-react-native/src/icons/ShoppingBag';
 
-import type { DashboardSummary, DashboardTransaction, WeeklySpend } from '../model/dashboard.types';
+import type { DashboardScreenState, DashboardSummary, DashboardTransaction, WeeklySpend } from '../model/dashboard.types';
 
 export const dashboardSummary: DashboardSummary = {
   balance: { currency: 'USD', minorUnits: 4_250_980 },
@@ -26,3 +26,17 @@ export const recentTransactions: DashboardTransaction[] = [
   { id: '3', title: 'Salary Deposit', category: 'Income', amount: { currency: 'USD', minorUnits: 420_000 }, occurredAt: '2026-08-15T09:00:00-03:00', occurredAtLabel: 'Aug 15', icon: MoneyIcon, tone: 'green' },
   { id: '4', title: 'Apple Store', category: 'Shopping', amount: { currency: 'USD', minorUnits: -19_900 }, occurredAt: '2026-08-12T11:30:00-03:00', occurredAtLabel: 'Aug 12', icon: ShoppingBagIcon, tone: 'purple' },
 ];
+
+export const dashboardPreviewState: DashboardScreenState = {
+  connection: 'online',
+  data: {
+    recentTransactions,
+    summary: dashboardSummary,
+    updatedAt: '2026-08-25T15:00:00-03:00',
+    updatedAtLabel: 'Today, 3:00 PM',
+    weeklySpending,
+  },
+  freshness: 'fresh',
+  privacy: 'visible',
+  status: 'ready',
+};

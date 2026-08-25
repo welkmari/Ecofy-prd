@@ -27,3 +27,23 @@ export type DashboardSummary = {
   balance: Money;
   trendBasisPoints: number;
 };
+
+export type DashboardData = {
+  recentTransactions: readonly DashboardTransaction[];
+  summary: DashboardSummary;
+  updatedAt: string;
+  updatedAtLabel: string;
+  weeklySpending: readonly WeeklySpend[];
+};
+
+export type DashboardScreenState =
+  | { status: 'loading' }
+  | { status: 'empty' }
+  | { message: string; status: 'error' }
+  | {
+      connection: 'offline' | 'online';
+      data: DashboardData;
+      freshness: 'fresh' | 'stale';
+      privacy: 'hidden' | 'visible';
+      status: 'ready';
+    };

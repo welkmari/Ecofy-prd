@@ -11,8 +11,8 @@ import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { elevation } from '@/design-system/tokens/layout';
 import { fontFamilies } from '@/design-system/tokens/typography';
-import { dashboardSummary } from '../data/dashboard.mock';
 import { formatDashboardMoney } from '../model/format-dashboard-money';
+import type { DashboardSummary } from '../model/dashboard.types';
 
 const balancePalette = {
   action: '#59B6F5',
@@ -40,10 +40,16 @@ function QuickAction({ label, type }: { label: string; type: 'deposit' | 'send' 
   );
 }
 
-export function BalanceCard() {
+type BalanceCardProps = {
+  privacy: 'hidden' | 'visible';
+  summary: DashboardSummary;
+};
+
+export function BalanceCard({ privacy, summary }: BalanceCardProps) {
   const { colors, isDark } = useAppTheme();
-  const balance = formatDashboardMoney(dashboardSummary.balance);
-  const trend = dashboardSummary.trendBasisPoints / 100;
+  const balance = formatDashboardMoney(summary.balance);
+  const trend = summary.trendBasisPoints / 100;
+  const isHidden = privacy === 'hidden';
   return (
     <Box
       style={[
@@ -55,11 +61,11 @@ export function BalanceCard() {
         <HStack style={styles.balanceRow}>
           <Text style={styles.eyebrow}>Total Balance</Text>
           <HStack style={styles.badge}>
-            <TrendUpIcon color={balancePalette.successText} size={14} weight="bold" />
-            <Text style={styles.badgeText}>+{trend.toLocaleString('en-US', { maximumFractionDigits: 1 })}%</Text>
+            {!isHidden && <TrendUpIcon color={balancePalette.successText} size={14} weight="bold" />}
+            <Text style={styles.badgeText}>{isHidden ? 'Private' : `+${trend.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`}</Text>
           </HStack>
         </HStack>
-        <Text adjustsFontSizeToFit numberOfLines={1} style={styles.balance}>{balance}</Text>
+        <Text accessibilityLabel={isHidden ? 'Total balance hidden' : `Total balance ${balance}`} adjustsFontSizeToFit numberOfLines={1} style={styles.balance}>{isHidden ? '••••••' : balance}</Text>
       </VStack>
       <HStack style={styles.actions}>
         <QuickAction label="Deposit" type="deposit" />
