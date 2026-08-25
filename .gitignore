@@ -36,11 +36,12 @@ yarn-error.*
 # Impeccable local review state
 .impeccable/
 *.apk
+*.aab
+*.ipa
 
 # typescript
 *.tsbuildinfo
 
-example
 
 # generated native folders
 /ios
