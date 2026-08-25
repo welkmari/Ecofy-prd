@@ -21,6 +21,10 @@ contexto oficial do produto.
 
 - [Workflow multiagente](workflow/multi-agent.md)
 
+## Revisões
+
+- [Prontidão do MVP — 25 de agosto de 2026](reviews/mvp-readiness-2026-08-25.md)
+
 ## Decisões
 
 Decisões arquiteturais materiais devem ser registradas em `docs/adr/` no
