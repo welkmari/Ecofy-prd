@@ -1,10 +1,11 @@
 import type { ProfileSnapshot } from '../model/profile.types';
 
 export const profileSnapshot: ProfileSnapshot = {
+  asOf: '2026-08-25T15:00:00-03:00',
   name: 'Alex Thompson',
   email: 'alex.thompson@example.com',
-  membershipLabel: 'Premium Member',
-  memberIdLabel: 'ID: 88294',
+  membershipLabel: 'Demo Profile',
+  memberIdLabel: 'Sample ID: 88294',
   initials: 'AT',
   settings: [
     { id: 'security', kind: 'security', title: 'Account Security', description: 'Password, 2FA, connected devices' },

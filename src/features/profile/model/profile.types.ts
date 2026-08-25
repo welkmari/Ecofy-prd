@@ -8,6 +8,7 @@ export type ProfileSetting = {
 };
 
 export type ProfileSnapshot = {
+  asOf: string;
   name: string;
   email: string;
   membershipLabel: string;
@@ -15,3 +16,12 @@ export type ProfileSnapshot = {
   initials: string;
   settings: ProfileSetting[];
 };
+
+export type ProfileScreenState =
+  | { status: 'loading' }
+  | { status: 'empty' }
+  | { status: 'error'; message: string }
+  | { status: 'privacy' }
+  | { status: 'ready'; profile: ProfileSnapshot }
+  | { status: 'offline'; profile: ProfileSnapshot }
+  | { status: 'stale'; profile: ProfileSnapshot };

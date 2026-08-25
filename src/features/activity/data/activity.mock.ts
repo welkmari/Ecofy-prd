@@ -11,25 +11,31 @@ export const accountFilters: AccountFilter[] = [
   { id: 'credit', label: 'Credit ••••8912' },
 ];
 
+export const activityReferenceTimestamp = '2026-08-25T15:00:00-03:00';
+
 export const activityTransactionGroups: ActivityTransactionGroup[] = [
   {
     id: 'today',
-    label: 'TODAY',
+    periodStartAt: '2026-08-25T00:00:00-03:00',
     transactions: [
       {
+        accountId: 'checking',
         id: 'whole-foods',
         title: 'Whole Foods Market',
         category: 'Groceries',
-        amount: '-$142.50',
+        amount: { currency: 'USD', minorUnits: -14250 },
+        occurredAt: '2026-08-25T12:42:00-03:00',
         status: 'completed',
         tone: 'blue',
         icon: ForkKnifeIcon,
       },
       {
+        accountId: 'checking',
         id: 'uber',
         title: 'Uber Ride',
         category: 'Transport',
-        amount: '-$24.00',
+        amount: { currency: 'USD', minorUnits: -2400 },
+        occurredAt: '2026-08-25T09:18:00-03:00',
         status: 'pending',
         tone: 'red',
         icon: CarIcon,
@@ -38,23 +44,26 @@ export const activityTransactionGroups: ActivityTransactionGroup[] = [
   },
   {
     id: 'yesterday',
-    label: 'YESTERDAY',
+    periodStartAt: '2026-08-24T00:00:00-03:00',
     transactions: [
       {
+        accountId: 'checking',
         id: 'payroll',
         title: 'Acme Corp Payroll',
         category: 'Income',
-        amount: '+$4,250.00',
-        positive: true,
+        amount: { currency: 'USD', minorUnits: 425000 },
+        occurredAt: '2026-08-24T08:00:00-03:00',
         status: 'completed',
         tone: 'green',
         icon: CreditCardIcon,
       },
       {
+        accountId: 'credit',
         id: 'netflix',
         title: 'Netflix Subscription',
         category: 'Entertainment',
-        amount: '-$15.99',
+        amount: { currency: 'USD', minorUnits: -1599 },
+        occurredAt: '2026-08-24T20:15:00-03:00',
         status: 'completed',
         tone: 'slate',
         icon: FilmSlateIcon,

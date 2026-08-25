@@ -6,7 +6,12 @@ import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
 import { accountFilters } from '../data/activity.mock';
 
-export function AccountFilterStrip() {
+type AccountFilterStripProps = {
+  onSelect: (filterId: string) => void;
+  selectedId: string;
+};
+
+export function AccountFilterStrip({ onSelect, selectedId }: AccountFilterStripProps) {
   const { colors } = useAppTheme();
 
   return (
@@ -15,14 +20,15 @@ export function AccountFilterStrip() {
       horizontal
       showsHorizontalScrollIndicator={false}
       style={styles.scroller}>
-      {accountFilters.map((filter, index) => {
-        const selected = index === 0;
+      {accountFilters.map((filter) => {
+        const selected = filter.id === selectedId;
         return (
           <Pressable
             accessibilityLabel={`Filter by ${filter.label}`}
             accessibilityRole="button"
             accessibilityState={{ selected }}
             key={filter.id}
+            onPress={() => onSelect(filter.id)}
             style={[
               styles.chip,
               {
@@ -39,7 +45,7 @@ export function AccountFilterStrip() {
 }
 
 const styles = StyleSheet.create({
-  chip: { alignItems: 'center', borderRadius: 999, borderWidth: 1, height: 40, justifyContent: 'center', paddingHorizontal: 17 },
+  chip: { alignItems: 'center', borderRadius: 999, borderWidth: 1, minHeight: 48, justifyContent: 'center', paddingHorizontal: 17 },
   content: { gap: 8, paddingRight: 16 },
   label: { fontFamily: fontFamilies.semibold, fontSize: 13, letterSpacing: 0.2 },
   scroller: { flexGrow: 0 },

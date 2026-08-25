@@ -5,9 +5,12 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
+import { formatMoney } from '@/shared/money';
+import type { BudgetSnapshot } from '../model/budget.types';
 
-export function BudgetInsightCard() {
+export function BudgetInsightCard({ snapshot }: { snapshot: BudgetSnapshot }) {
   const { colors, isDark } = useAppTheme();
+  const savings = formatMoney(snapshot.projectedSavings, 'en-US', { maximumFractionDigits: 0 });
 
   return (
     <VStack style={[styles.card, { backgroundColor: isDark ? colors.surfaceSubtle : colors.surface, borderColor: colors.border }]}>
@@ -15,8 +18,8 @@ export function BudgetInsightCard() {
         <TrendUpIcon color={colors.success} size={28} weight="bold" />
       </View>
       <VStack style={styles.copy}>
-        <Text style={[styles.title, { color: colors.text }]}>You are on track to save $200 this month</Text>
-        <Text style={[styles.body, { color: colors.textSecondary }]}>Based on your current spending velocity, you&apos;ll end the month 15% under your total budget limit. Great job managing discretionary expenses.</Text>
+        <Text style={[styles.title, { color: colors.text }]}>You are on track to save {savings} this month</Text>
+        <Text style={[styles.body, { color: colors.textSecondary }]}>Based on this demonstration&apos;s current spending, the month is projected to end {snapshot.projectedUnderBudgetPercentage}% under the total budget limit.</Text>
       </VStack>
     </VStack>
   );

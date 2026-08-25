@@ -9,21 +9,20 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
+import { formatMoney, subtractMoney } from '@/shared/money';
 import type { BudgetCategory } from '../model/budget.types';
 
 const iconByCategory = { food: ForkKnifeIcon, transport: CarIcon, utilities: LightningIcon, entertainment: FilmSlateIcon };
 
-function formatMoney(cents: number) {
-  const amount = cents / 100;
-  return `$${amount % 1 === 0 ? amount.toFixed(0) : amount.toFixed(2)}`;
-}
-
-export function BudgetCategoryCard({ category }: { category: BudgetCategory }) {
+export function BudgetCategoryCard({ category, remainingDays }: { category: BudgetCategory; remainingDays: number }) {
   const { colors, isDark } = useAppTheme();
   const Icon = iconByCategory[category.icon];
-  const usage = Math.round((category.spentCents / category.limitCents) * 100);
-  const remaining = category.limitCents - category.spentCents;
-  const accent = category.tone === 'danger' ? colors.danger : category.tone === 'success' ? colors.success : colors.action;
+  const usage = category.limit.minorUnits === 0 ? 0 : Math.round((category.spent.minorUnits / category.limit.minorUnits) * 100);
+  const remaining = subtractMoney(category.limit, category.spent);
+  const spentLabel = formatMoney(category.spent, 'en-US', { maximumFractionDigits: 2 });
+  const limitLabel = formatMoney(category.limit, 'en-US', { maximumFractionDigits: 2 });
+  const remainingLabel = formatMoney(remaining, 'en-US', { maximumFractionDigits: 2 });
+  const accent = category.tone === 'danger' ? colors.danger : category.tone === 'success' ? colors.successText : colors.action;
   const iconBackground = category.tone === 'danger' ? colors.dangerSurface : isDark ? colors.surfaceElevated : colors.surfaceSubtle;
 
   return (
@@ -41,13 +40,13 @@ export function BudgetCategoryCard({ category }: { category: BudgetCategory }) {
       </HStack>
       <VStack style={styles.progressGroup}>
         <HStack style={styles.amountRow}>
-          <Text style={[styles.amount, { color: category.tone === 'danger' ? colors.danger : colors.text }]}>{formatMoney(category.spentCents)} spent</Text>
-          <Text style={[styles.limit, { color: colors.textSecondary }]}>of {formatMoney(category.limitCents)}</Text>
+          <Text style={[styles.amount, { color: category.tone === 'danger' ? colors.danger : colors.text }]}>{spentLabel} spent</Text>
+          <Text style={[styles.limit, { color: colors.textSecondary }]}>of {limitLabel}</Text>
         </HStack>
         <View accessibilityLabel={`${usage}% of ${category.name} budget used`} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: usage }} style={[styles.track, { backgroundColor: colors.surfaceElevated }]}>
           <View style={[styles.fill, { backgroundColor: accent, width: `${Math.min(usage, 100)}%` }]} />
         </View>
-        <Text style={[styles.remaining, { color: category.tone === 'danger' ? colors.danger : colors.textSecondary }]}>{category.tone === 'danger' ? `Only ${formatMoney(remaining)} remaining` : `${formatMoney(remaining)} remaining for ${category.remainingDays} days`}</Text>
+        <Text style={[styles.remaining, { color: category.tone === 'danger' ? colors.danger : colors.textSecondary }]}>{category.tone === 'danger' ? `Only ${remainingLabel} remaining` : `${remainingLabel} remaining for ${remainingDays} days`}</Text>
       </VStack>
     </VStack>
   );

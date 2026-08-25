@@ -10,41 +10,47 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
+import { formatRelativeDate } from '@/shared/date';
+import { formatMoney } from '@/shared/money';
 import type { CardPurchase } from '../model/cards.types';
 
 const iconByPurchase = { food: ForkKnifeIcon, fuel: GasPumpIcon, shopping: ShoppingBagIcon, subscription: FilmSlateIcon };
 const toneByPurchase = { food: '#27B34D', fuel: '#3498DB', shopping: '#FF6A00', subscription: '#A54ED8' };
 
-function formatMoney(cents: number) {
-  return `-$${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
-
-function PurchaseRow({ purchase, showDivider }: { purchase: CardPurchase; showDivider: boolean }) {
+function PurchaseRow({ purchase, referenceTimestamp, showDivider }: { purchase: CardPurchase; referenceTimestamp: string; showDivider: boolean }) {
   const { colors, isDark } = useAppTheme();
   const Icon = iconByPurchase[purchase.icon];
   const tone = toneByPurchase[purchase.icon];
+  const amountLabel = formatMoney(purchase.amount, 'en-US');
+  const dateLabel = formatRelativeDate(purchase.occurredAt, referenceTimestamp, 'en-US', 'America/Sao_Paulo');
   return (
     <HStack style={[styles.row, showDivider && { borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
       <View style={[styles.iconWell, { backgroundColor: isDark ? `${tone}1F` : `${tone}1A` }]}><Icon color={tone} size={24} weight="fill" /></View>
       <VStack style={styles.purchaseCopy}>
         <Text numberOfLines={1} style={[styles.merchant, { color: colors.text }]}>{purchase.merchant}</Text>
-        <Text numberOfLines={1} style={[styles.meta, { color: colors.textSecondary }]}>{purchase.category} • {purchase.dateLabel}</Text>
+        <Text numberOfLines={1} style={[styles.meta, { color: colors.textSecondary }]}>{purchase.category} • {dateLabel}</Text>
       </VStack>
-      <Text style={[styles.amount, { color: colors.text }]}>{formatMoney(purchase.amountCents)}</Text>
+      <Text style={[styles.amount, { color: colors.text }]}>{amountLabel}</Text>
     </HStack>
   );
 }
 
-export function RecentPurchasesCard({ purchases }: { purchases: CardPurchase[] }) {
+type RecentPurchasesCardProps = {
+  onViewAll?: () => void;
+  purchases: CardPurchase[];
+  referenceTimestamp: string;
+};
+
+export function RecentPurchasesCard({ onViewAll, purchases, referenceTimestamp }: RecentPurchasesCardProps) {
   const { colors } = useAppTheme();
   return (
     <VStack style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <HStack style={styles.headingRow}>
         <Text style={[styles.title, { color: colors.text }]}>Recent Purchases</Text>
-        <Pressable accessibilityLabel="View all purchases" accessibilityRole="button" style={styles.viewAllTouch}><Text style={[styles.viewAll, { color: colors.action }]}>View All</Text></Pressable>
+        {onViewAll ? <Pressable accessibilityLabel="View all purchases" accessibilityRole="button" onPress={onViewAll} style={styles.viewAllTouch}><Text style={[styles.viewAll, { color: colors.action }]}>View All</Text></Pressable> : null}
       </HStack>
       <VStack>
-        {purchases.map((purchase, index) => <PurchaseRow key={purchase.id} purchase={purchase} showDivider={index < purchases.length - 1} />)}
+        {purchases.map((purchase, index) => <PurchaseRow key={purchase.id} purchase={purchase} referenceTimestamp={referenceTimestamp} showDivider={index < purchases.length - 1} />)}
       </VStack>
     </VStack>
   );
