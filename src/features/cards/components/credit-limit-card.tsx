@@ -6,14 +6,15 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
+import { formatMoney } from '@/shared/money';
+import type { CreditLimitSnapshot } from '../model/cards.types';
 
-function formatMoney(cents: number) {
-  return `$${(cents / 100).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-}
-
-export function CreditLimitCard({ availableCents, limitCents, usedCents }: { availableCents: number; limitCents: number; usedCents: number }) {
+export function CreditLimitCard({ snapshot }: { snapshot: CreditLimitSnapshot }) {
   const { colors, isDark } = useAppTheme();
-  const usedPercentage = (usedCents / limitCents) * 100;
+  const usedPercentage = snapshot.limit.minorUnits === 0 ? 0 : (snapshot.used.minorUnits / snapshot.limit.minorUnits) * 100;
+  const availableLabel = formatMoney(snapshot.available, 'en-US', { maximumFractionDigits: 0 });
+  const limitLabel = formatMoney(snapshot.limit, 'en-US', { maximumFractionDigits: 0 });
+  const usedLabel = formatMoney(snapshot.used, 'en-US', { maximumFractionDigits: 0 });
   return (
     <VStack style={[styles.card, { backgroundColor: isDark ? colors.surfaceSubtle : colors.surface, borderColor: colors.border }]}>
       <HStack style={styles.headingRow}>
@@ -23,14 +24,14 @@ export function CreditLimitCard({ availableCents, limitCents, usedCents }: { ava
         </View>
       </HStack>
       <HStack style={styles.limitRow}>
-        <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.used, { color: colors.text }]}>{formatMoney(usedCents)}</Text>
-        <Text style={[styles.total, { color: colors.text }]}>/ {formatMoney(limitCents)}</Text>
+        <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.used, { color: colors.text }]}>{usedLabel}</Text>
+        <Text style={[styles.total, { color: colors.text }]}>/ {limitLabel}</Text>
       </HStack>
       <View accessibilityLabel={`${usedPercentage}% of credit limit used`} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: usedPercentage }} style={[styles.track, { backgroundColor: colors.surfaceElevated }]}>
         <View style={[styles.fill, { backgroundColor: colors.action, width: `${usedPercentage}%` }]} />
       </View>
       <HStack style={styles.captionRow}>
-        <Text style={[styles.caption, { color: colors.text }]}>Available: {formatMoney(availableCents)}</Text>
+        <Text style={[styles.caption, { color: colors.text }]}>Available: {availableLabel}</Text>
         <Text style={[styles.caption, { color: colors.text }]}>{usedPercentage.toFixed(1)}% Used</Text>
       </HStack>
     </VStack>

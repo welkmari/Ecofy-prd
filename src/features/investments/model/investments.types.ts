@@ -1,3 +1,5 @@
+import type { Money } from '@/shared/money';
+
 export type AllocationKind = 'stocks' | 'crypto' | 'cash';
 
 export type AssetAllocation = {
@@ -5,20 +7,33 @@ export type AssetAllocation = {
   kind: AllocationKind;
   label: string;
   percentage: number;
-  valueLabel: string;
+  value: Money;
 };
 
 export type MarketQuote = {
   symbol: string;
   company: string;
-  priceLabel: string;
-  changeLabel: string;
+  price: Money;
+  changeBasisPoints: number;
   direction: 'up' | 'down';
 };
 
 export type InvestmentsSnapshot = {
-  portfolioValueLabel: string;
-  periodChangeLabel: string;
+  asOf: string;
+  currency: string;
+  delayMinutes: number;
+  source: string;
+  portfolioValue: Money;
+  periodChangeBasisPoints: number;
   allocations: AssetAllocation[];
   quotes: MarketQuote[];
 };
+
+export type InvestmentsScreenState =
+  | { status: 'loading' }
+  | { status: 'empty' }
+  | { status: 'error'; message: string }
+  | { status: 'privacy' }
+  | { status: 'ready'; snapshot: InvestmentsSnapshot }
+  | { status: 'offline'; snapshot: InvestmentsSnapshot }
+  | { status: 'stale'; snapshot: InvestmentsSnapshot };

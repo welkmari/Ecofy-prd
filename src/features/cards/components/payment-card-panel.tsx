@@ -8,6 +8,7 @@ import { fontFamilies } from '@/design-system/tokens/typography';
 import type { PaymentCard } from '../model/cards.types';
 
 export function PaymentCardPanel({ card }: { card: PaymentCard }) {
+  const validThrough = `${String(card.validThroughMonth).padStart(2, '0')}/${String(card.validThroughYear).slice(-2)}`;
   return (
     <VStack accessibilityLabel={`${card.productName}, ending in ${card.lastFour}`} style={styles.card}>
       <HStack style={styles.topRow}>
@@ -25,7 +26,7 @@ export function PaymentCardPanel({ card }: { card: PaymentCard }) {
         </VStack>
         <VStack style={styles.validity}>
           <Text style={styles.detailLabel}>VALID THRU</Text>
-          <Text style={styles.detailValue}>{card.validThrough}</Text>
+          <Text style={styles.detailValue}>{validThrough}</Text>
         </VStack>
         <HStack accessibilityLabel="Mastercard" style={styles.network}>
           <View style={[styles.networkCircle, styles.networkLeft]} />

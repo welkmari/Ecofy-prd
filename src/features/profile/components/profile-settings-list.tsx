@@ -17,9 +17,13 @@ import type { ProfileSetting, ProfileSettingKind } from '../model/profile.types'
 
 const icons = { security: ShieldIcon, notifications: BellIcon, support: QuestionIcon, privacy: FingerprintIcon } as const;
 
-type ProfileSettingsListProps = { onOpenCards: () => void; settings: ProfileSetting[] };
+type ProfileSettingsListProps = {
+  onOpenCards: () => void;
+  onOpenSetting?: (settingId: string) => void;
+  settings: ProfileSetting[];
+};
 
-export function ProfileSettingsList({ onOpenCards, settings }: ProfileSettingsListProps) {
+export function ProfileSettingsList({ onOpenCards, onOpenSetting, settings }: ProfileSettingsListProps) {
   const { colors, isDark } = useAppTheme();
   return (
     <Box style={[styles.card, { backgroundColor: isDark ? colors.background : colors.surface }]}>
@@ -37,17 +41,20 @@ export function ProfileSettingsList({ onOpenCards, settings }: ProfileSettingsLi
         const Icon = icons[setting.kind as ProfileSettingKind];
         return (
           <Pressable
-            accessibilityHint={setting.description}
-            accessibilityLabel={setting.title}
+            accessibilityHint={onOpenSetting ? setting.description : 'Unavailable in this demonstration'}
+            accessibilityLabel={onOpenSetting ? setting.title : `${setting.title}, unavailable in this demonstration`}
             accessibilityRole="button"
+            accessibilityState={{ disabled: !onOpenSetting }}
+            disabled={!onOpenSetting}
             key={setting.id}
+            onPress={onOpenSetting ? () => onOpenSetting(setting.id) : undefined}
             style={[styles.row, { borderTopColor: colors.border, borderTopWidth: StyleSheet.hairlineWidth }]}
           >
             <HStack style={styles.rowContent}>
               <Box style={[styles.iconCircle, { backgroundColor: colors.surfaceSubtle }]}><Icon color={colors.text} size={27} weight="regular" /></Box>
               <VStack style={styles.copy}>
                 <Text style={[styles.title, { color: colors.text }]}>{setting.title}</Text>
-                <Text style={[styles.description, { color: colors.textSecondary }]}>{setting.description}</Text>
+                <Text style={[styles.description, { color: colors.textSecondary }]}>{onOpenSetting ? setting.description : 'Unavailable in demo'}</Text>
               </VStack>
               <CaretRightIcon color={colors.textSecondary} size={24} weight="bold" />
             </HStack>

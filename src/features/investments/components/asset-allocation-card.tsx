@@ -9,6 +9,7 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
+import { formatMoney } from '@/shared/money';
 import type { AssetAllocation, AllocationKind } from '../model/investments.types';
 
 const icons = { stocks: ChartLineUpIcon, crypto: CurrencyBtcIcon, cash: PiggyBankIcon } as const;
@@ -30,7 +31,7 @@ export function AssetAllocationCard({ allocations }: { allocations: AssetAllocat
                 <Text style={[styles.label, { color: colors.text }]}>{item.label}</Text>
                 <Text style={[styles.meta, { color: colors.textSecondary }]}>{item.percentage}% of portfolio</Text>
               </VStack>
-              <Text style={[styles.amount, { color: colors.text }]}>{item.valueLabel}</Text>
+              <Text style={[styles.amount, { color: colors.text }]}>{formatMoney(item.value, 'en-US')}</Text>
             </HStack>
           );
         })}

@@ -7,11 +7,22 @@ import { Text } from '@ui/text';
 import { VStack } from '@ui/vstack';
 import { useAppTheme } from '@/design-system/hooks/use-app-theme';
 import { fontFamilies } from '@/design-system/tokens/typography';
+import { formatMoney } from '@/shared/money';
+import type { Money } from '@/shared/money';
 
-type PortfolioSummaryProps = { valueLabel: string; changeLabel: string };
+type PortfolioSummaryProps = { value: Money; changeBasisPoints: number };
 
-export function PortfolioSummary({ valueLabel, changeLabel }: PortfolioSummaryProps) {
+const percentageFormatter = new Intl.NumberFormat('en-US', {
+  maximumFractionDigits: 2,
+  minimumFractionDigits: 1,
+  signDisplay: 'always',
+  style: 'percent',
+});
+
+export function PortfolioSummary({ value, changeBasisPoints }: PortfolioSummaryProps) {
   const { colors, isDark } = useAppTheme();
+  const valueLabel = formatMoney(value, 'en-US');
+  const changeLabel = percentageFormatter.format(changeBasisPoints / 10_000);
   return (
     <Box style={[styles.card, { backgroundColor: isDark ? colors.background : colors.surface, borderColor: colors.border }]}>
       <VStack style={styles.flow}>
@@ -20,7 +31,7 @@ export function PortfolioSummary({ valueLabel, changeLabel }: PortfolioSummaryPr
         <HStack style={styles.changeRow}>
           <HStack style={[styles.changeBadge, { backgroundColor: isDark ? colors.surfaceSubtle : '#EAF3EF' }]}>
             <TrendUpIcon color={colors.success} size={16} weight="bold" />
-            <Text style={[styles.change, { color: colors.success }]}>{changeLabel}</Text>
+            <Text style={[styles.change, { color: changeBasisPoints >= 0 ? colors.successText : colors.danger }]}>{changeLabel}</Text>
           </HStack>
           <Text style={[styles.period, { color: colors.textSecondary }]}>Past 30 days</Text>
         </HStack>
