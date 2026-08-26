@@ -38,6 +38,7 @@ e conclusão verificável.
 - Expo Router para navegação baseada em arquivos.
 - Fonte Roboto, exclusivamente.
 - Ícones por `phosphor-react-native`, exclusivamente.
+- gluestack-ui v5 como base oficial de componentes e primitivas de UI.
 - Cores, espaçamentos, raios, superfícies e estados alinhados aos tokens do
   Stitch.
 - Temas claro e escuro derivados das paletas do Stitch.
@@ -65,10 +66,16 @@ Usar `fetch` por meio do cliente HTTP do projeto; não instalar Axios por padrã
 
 ### UI
 
-O design system do Ecofy é a camada visual oficial. Começa com primitivas nativas
-e componentes pequenos orientados pelos tokens do Stitch. Bibliotecas inspiradas
-em shadcn, como gluestack-ui, podem ser avaliadas para um componente complexo,
-mas não devem ser instaladas globalmente sem decisão arquitetural explícita.
+O design system do Ecofy é a camada visual oficial. Usar gluestack-ui v5 como
+base de componentes, adicionando somente os componentes necessários. Customizar
+esses componentes com os tokens do Stitch; não adotar o visual padrão da
+biblioteca como identidade do produto. Primitivas nativas continuam permitidas
+quando forem mais simples, acessíveis e não duplicarem um componente adotado.
+
+Impeccable é o processo oficial de direção e revisão visual. Inicializar seu
+contexto para o projeto e aplicar comandos em superfícies estreitas. Antes de
+entregar uma tela, executar o fluxo apropriado de `audit`, `adapt`, `clarify`,
+`harden` e `polish`, incluindo detecção de padrões genéricos de UI gerada.
 
 Ao usar Phosphor, preferir imports diretos por ícone enquanto o bundler não tiver
 tree-shaking comprovadamente configurado. Cor, tamanho e peso devem vir das APIs
@@ -83,8 +90,8 @@ do design system ou de propriedades explícitas do componente.
 - Fontes do sistema ou famílias diferentes de Roboto sem autorização explícita.
 - Hexadecimais, tamanhos e estilos de marca espalhados pelas features.
 - Copiar HTML ou Tailwind do Stitch para o React Native.
-- Recriar sem justificativa um componente ou padrão já definido no Stitch ou no
-  design system do projeto.
+- Recriar sem justificativa um componente ou padrão já definido no Stitch, no
+  gluestack-ui adotado ou no design system do projeto.
 - Acessar API, SecureStore ou tokens diretamente em componentes visuais.
 - Colocar todo o estado do aplicativo em uma store global.
 - Usar JWT como prova de autorização no cliente.

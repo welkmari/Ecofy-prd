@@ -33,10 +33,15 @@ yarn-error.*
 # local env files
 .env*.local
 
+# Impeccable local review state
+.impeccable/
+*.apk
+*.aab
+*.ipa
+
 # typescript
 *.tsbuildinfo
 
-example
 
 # generated native folders
 /ios
