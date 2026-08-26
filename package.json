@@ -41,8 +41,8 @@
   },
   "scripts": {
     "start": "expo start",
-    "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
+    "android:clean": "expo start --go --android --clear",
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",

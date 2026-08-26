@@ -68,7 +68,7 @@ Critério mínimo de aceite:
 - Componentes recebem view models; não importam fixtures nem calculam regras financeiras relevantes.
 - Registrar o sistema visual atual em `DESIGN.md`.
 - Atualizar `AGENTS.md`, que ainda descreve uma fase inicial já superada.
-- Remover `reset-project` e assets/dependências de scaffold comprovadamente sem uso em uma limpeza separada.
+- Concluído: remover `reset-project` e assets de scaffold comprovadamente sem uso.
 - Não criar Clean Architecture, store global ou pastas de infraestrutura vazias.
 
 ## Decisões recomendadas

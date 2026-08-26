@@ -23,6 +23,10 @@ O revisor e o mergeador não devem ser o implementador do mesmo trabalho.
 - Mudanças em `core/`, `shared/`, `design-system/`, configuração ou contratos
   públicos exigem coordenação prévia.
 - Não criar dependência silenciosa de uma branch ainda não integrada.
+- Uma validação feita em worktree representa somente sua branch. A validação
+  Android integrada acontece na checkout da `main`, após os merges.
+- O handoff informa caminho e branch testados. Não mantenha Metro ativo em mais
+  de uma worktree ao mesmo tempo.
 
 ## Entrega
 
